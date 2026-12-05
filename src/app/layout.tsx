@@ -2,11 +2,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
-import { MouseSpotlight } from "@/components/MouseSpotlight";
-import { LiveToasts } from "@/components/LiveToasts";
-import { EasterEgg } from "@/components/EasterEgg";
 import { FloatingChat } from "@/components/FloatingChat";
-import { ExitPopup } from "@/components/ExitPopup";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -19,19 +15,22 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Career Catalyst | Portfolio & Profile Engineers",
-  description: "Turn ghosted applications into top-tier interviews with Career Catalyst. ATS-optimized resumes, recruiter-indexed LinkedIn profiles, and high-impact portfolios.",
+  title: "Career Catalyst | Done-For-You US Job Applications & ATS Resumes",
+  description:
+    "Stop spending 20 hours a week on Workday. We create role-specific ATS resumes (PDF + .docx), optimize your LinkedIn for US recruiters, and manually submit JD-tailored job applications with a live tracker.",
   openGraph: {
-    title: "Career Catalyst",
-    description: "Turn ghosted applications into top-tier interviews with Career Catalyst. ATS-optimized resumes, recruiter-indexed LinkedIn profiles, and high-impact portfolios.",
-    images: ["/hero-mockup.jpg"],
+    title: "Career Catalyst | Done-For-You US Job Applications & ATS Resumes",
+    description:
+      "Role-specific ATS resumes (PDF + .docx), LinkedIn Recruiter SEO, and manual JD-tailored US job applications tracked live in Google Sheets.",
+    images: ["/hero-mockup.webp"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Career Catalyst",
-    description: "Turn ghosted applications into top-tier interviews with Career Catalyst.",
-    images: ["/hero-mockup.jpg"],
+    title: "Career Catalyst | Done-For-You US Job Applications & ATS Resumes",
+    description:
+      "Stop spending 20 hours a week on Workday. Manual JD-tailored US job applications, role-specific ATS resumes (PDF + .docx), and LinkedIn SEO.",
+    images: ["/hero-mockup.webp"],
   },
 };
 
@@ -43,13 +42,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} antialiased dark scroll-smooth`}>
       <body className="min-h-screen bg-background text-foreground font-sans relative">
-        <MouseSpotlight />
         <Navbar />
         {children}
-        <LiveToasts />
-        <EasterEgg />
         <FloatingChat />
-        <ExitPopup />
       </body>
     </html>
   );

@@ -3,7 +3,19 @@
 import { motion, useMotionValue, useSpring, useMotionTemplate } from "framer-motion";
 import React, { useRef } from "react";
 
-export function MagneticButton({ children, href, className = "" }: { children: React.ReactNode, href: string, className?: string }) {
+export function MagneticButton({
+  children,
+  href,
+  className = "",
+  target,
+  rel,
+}: {
+  children: React.ReactNode;
+  href: string;
+  className?: string;
+  target?: string;
+  rel?: string;
+}) {
   const ref = useRef<HTMLAnchorElement>(null);
   
   const x = useMotionValue(0);
@@ -39,6 +51,8 @@ export function MagneticButton({ children, href, className = "" }: { children: R
     <motion.a
       ref={ref}
       href={href}
+      target={target}
+      rel={rel}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ x: springX, y: springY }}

@@ -1,5 +1,4 @@
 import { Hero } from "@/components/Hero";
-import { Marquee } from "@/components/Marquee";
 import { Proof } from "@/components/Proof";
 
 import dynamic from "next/dynamic";
@@ -12,7 +11,6 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-background relative z-10 overflow-x-hidden">
       <Hero />
-      <Marquee />
       <Proof />
       <MiniATSLeadMagnet />
       <Testimonials />

@@ -50,7 +50,7 @@ export function ResumeSlider() {
             The Difference is <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">Night and Day</span>
           </h2>
           <p className="text-lg text-zinc-400">
-            Drag the slider to see how we transform a standard, messy Word document into a high-impact, ATS-optimized engineering resume.
+            Drag the slider to see how we transform an unformatted document into a clean, ATS-ready resume delivered in both single-column PDF and editable Word (.docx).
           </p>
         </div>
 
@@ -62,7 +62,7 @@ export function ResumeSlider() {
             {/* Base Image (Bad Resume) */}
             <div className="absolute inset-0 w-full h-full">
               <Image 
-                src="/bad_resume.jpg" 
+                src="/bad_resume.webp" 
                 alt="Unoptimized Resume" 
                 fill 
                 className="object-cover object-top opacity-50 grayscale"
@@ -70,7 +70,7 @@ export function ResumeSlider() {
               />
               <div className="absolute top-6 right-6 flex flex-col items-end gap-1">
                 <div className="bg-red-500/80 text-white text-xs font-bold px-4 py-2 rounded-full backdrop-blur-md shadow-lg border border-white/10">
-                  Ghosted
+                  Auto-Filtered
                 </div>
                 <div className="bg-black/60 backdrop-blur-md text-zinc-300 text-xs px-3 py-1 rounded-full border border-white/5">
                   Your Current Resume
@@ -84,7 +84,7 @@ export function ResumeSlider() {
               style={{ clipPath }}
             >
               <Image 
-                src="/good_resume.jpg" 
+                src="/good_resume.webp" 
                 alt="Optimized Resume" 
                 fill 
                 className="object-cover object-top"
@@ -92,7 +92,7 @@ export function ResumeSlider() {
               />
               <div className="absolute top-6 left-6 flex flex-col items-start gap-1">
                 <div className="bg-emerald-500/90 text-white text-xs font-bold px-4 py-2 rounded-full backdrop-blur-md shadow-[0_0_20px_rgba(16,185,129,0.5)] border border-white/20">
-                  Hired
+                  ATS-Ready (PDF + .docx)
                 </div>
                 <div className="bg-black/60 backdrop-blur-md text-zinc-300 text-xs px-3 py-1 rounded-full border border-white/5">
                   After Career Catalyst
