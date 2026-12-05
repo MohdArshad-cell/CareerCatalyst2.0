@@ -56,11 +56,11 @@ export function Proof() {
   return (
     <section
       id="proof"
-      className="py-20 md:py-28 bg-black border-y border-white/5 relative overflow-hidden"
+      className="py-16 md:py-20 bg-black border-y border-white/5 relative overflow-hidden"
     >
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f24_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f24_1px,transparent_1px)] bg-[size:16px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
 
-      <div className="max-w-7xl w-full mx-auto px-6 md:px-12 relative z-10 space-y-20">
+      <div className="max-w-7xl w-full mx-auto px-6 md:px-12 relative z-10 space-y-14 md:space-y-16">
         {/* Section Heading (Short & Scannable) */}
         <div className="text-center max-w-3xl mx-auto flex flex-col items-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-zinc-300 text-xs font-mono uppercase tracking-widest mb-5">

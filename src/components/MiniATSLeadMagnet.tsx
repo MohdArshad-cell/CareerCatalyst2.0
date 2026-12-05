@@ -41,7 +41,7 @@ export function MiniATSLeadMagnet() {
   return (
     <section
       id="audit"
-      className="py-16 md:py-20 relative overflow-hidden bg-black border-y border-white/5"
+      className="py-14 md:py-16 relative overflow-hidden bg-black border-y border-white/5"
     >
       <div className="max-w-4xl mx-auto px-6 md:px-12 relative z-10">
         <div className="text-center mb-8">

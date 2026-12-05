@@ -31,12 +31,12 @@ export function Process() {
   return (
     <section
       id="sprint-process"
-      className="py-20 md:py-24 bg-black border-y border-white/5 relative overflow-hidden flex flex-col items-center"
+      className="py-14 md:py-20 bg-black border-y border-white/5 relative overflow-hidden flex flex-col items-center"
     >
       <div className="absolute top-[62%] left-0 w-full h-px bg-gradient-to-r from-transparent via-primary-500/40 to-transparent hidden lg:block -translate-y-1/2" />
 
       <div className="max-w-7xl w-full mx-auto px-6 md:px-12 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-14 flex flex-col items-center">
+        <div className="text-center max-w-3xl mx-auto mb-10 flex flex-col items-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-zinc-300 text-xs font-mono uppercase tracking-widest mb-5">
             <Workflow className="w-3.5 h-3.5 text-primary-400" />
             Weekly Execution

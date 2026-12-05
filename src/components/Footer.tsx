@@ -14,7 +14,7 @@ export function Footer() {
   return (
     <footer
       id="booking"
-      className="pt-24 pb-12 bg-black border-t border-white/10 relative overflow-hidden"
+      className="pt-16 pb-10 bg-black border-t border-white/10 relative overflow-hidden"
     >
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[1px] bg-gradient-to-r from-transparent via-primary-500/50 to-transparent" />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-32 bg-primary-600/10 blur-[100px] pointer-events-none" />
@@ -25,7 +25,7 @@ export function Footer() {
           initial={{ opacity: 0, scale: 0.97 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="bg-gradient-to-br from-primary-900/35 to-zinc-950 border border-primary-500/30 rounded-[2.5rem] p-10 md:p-14 text-center max-w-5xl mx-auto mb-20 relative overflow-hidden shadow-2xl"
+          className="bg-gradient-to-br from-primary-900/35 to-zinc-950 border border-primary-500/30 rounded-[2.5rem] p-8 md:p-12 text-center max-w-5xl mx-auto mb-14 relative overflow-hidden shadow-2xl"
         >
           <div className="relative z-10">
             <h2 className="text-3xl md:text-5xl font-bold text-white mb-5 tracking-tight">
@@ -56,7 +56,7 @@ export function Footer() {
         </motion.div>
 
         {/* Primary Contact & Accepted Payments */}
-        <div className="flex flex-col items-center mb-16 text-center">
+        <div className="flex flex-col items-center mb-12 text-center">
           <div className="w-full max-w-2xl grid sm:grid-cols-2 gap-4 mb-10">
             <a
               href={CAL_BOOKING_URL}

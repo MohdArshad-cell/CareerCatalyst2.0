@@ -30,7 +30,7 @@ export function Hero() {
   return (
     <section
       onMouseMove={handleMouseMove}
-      className="relative overflow-hidden pt-28 pb-14 lg:pt-32 lg:pb-24 flex flex-col items-center justify-center"
+      className="relative overflow-hidden pt-28 pb-12 lg:pt-36 lg:pb-16 flex flex-col items-center justify-center"
     >
       <div className="absolute top-0 w-full max-w-3xl h-[460px] bg-primary-600/15 blur-[120px] rounded-full pointer-events-none -translate-y-1/2 left-1/2 -translate-x-1/2" />
 

@@ -33,7 +33,7 @@ export function Navbar() {
         className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-500 via-accent-500 to-emerald-500 origin-left z-[100]"
         style={{ scaleX: scrollYProgress }}
       />
-      <div className="fixed top-6 left-0 w-full z-50 flex justify-center px-4">
+      <div className="fixed top-4 left-0 w-full z-50 flex justify-center px-4">
         <header
           className={`transition-all duration-500 rounded-2xl border ${
             isScrolled
