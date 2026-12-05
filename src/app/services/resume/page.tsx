@@ -3,7 +3,6 @@
 
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
-import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft,
@@ -17,17 +16,10 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
+import { ResumeSlider } from "@/components/ResumeSlider";
+import { ATSScanner } from "@/components/ATSScanner";
+import { Footer } from "@/components/Footer";
 import { getWhatsAppUrl } from "@/config/site";
-
-const ResumeSlider = dynamic(() =>
-  import("@/components/ResumeSlider").then((mod) => mod.ResumeSlider)
-);
-const ATSScanner = dynamic(() =>
-  import("@/components/ATSScanner").then((mod) => mod.ATSScanner)
-);
-const Footer = dynamic(() =>
-  import("@/components/Footer").then((mod) => mod.Footer)
-);
 
 export default function ResumeServicePage() {
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
@@ -104,6 +96,7 @@ export default function ResumeServicePage() {
                   <img
                     src={tpl.src}
                     alt={tpl.name}
+                    loading="lazy"
                     className="w-full h-auto opacity-85 group-hover:opacity-100 transition-opacity hover:scale-105 duration-500"
                   />
                 </div>

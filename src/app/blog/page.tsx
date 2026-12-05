@@ -1,9 +1,7 @@
 import { getBlogPosts } from "@/lib/blog";
 import Link from "next/link";
-import dynamic from "next/dynamic";
+import { Footer } from "@/components/Footer";
 import { ArrowRight, BookOpen } from "lucide-react";
-
-const Footer = dynamic(() => import("@/components/Footer").then(mod => mod.Footer));
 
 export default function BlogIndex() {
   const posts = getBlogPosts();

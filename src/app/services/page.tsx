@@ -1,10 +1,6 @@
-"use client";
-
-import dynamic from "next/dynamic";
 import { Services } from "@/components/Services";
-
-const Process = dynamic(() => import("@/components/Process").then((mod) => mod.Process));
-const Footer = dynamic(() => import("@/components/Footer").then((mod) => mod.Footer));
+import { Process } from "@/components/Process";
+import { Footer } from "@/components/Footer";
 
 export default function ServicesPage() {
   return (

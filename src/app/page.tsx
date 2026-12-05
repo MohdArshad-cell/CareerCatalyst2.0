@@ -1,11 +1,8 @@
 import { Hero } from "@/components/Hero";
 import { Proof } from "@/components/Proof";
-
-import dynamic from "next/dynamic";
-
-const MiniATSLeadMagnet = dynamic(() => import("@/components/MiniATSLeadMagnet").then(mod => mod.MiniATSLeadMagnet));
-const Process = dynamic(() => import("@/components/Process").then(mod => mod.Process));
-const Footer = dynamic(() => import("@/components/Footer").then(mod => mod.Footer));
+import { MiniATSLeadMagnet } from "@/components/MiniATSLeadMagnet";
+import { Process } from "@/components/Process";
+import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (

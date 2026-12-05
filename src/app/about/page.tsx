@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import dynamic from "next/dynamic";
+import { Footer } from "@/components/Footer";
 import {
   ArrowRight,
   Calendar,
@@ -12,10 +12,6 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { CAL_BOOKING_URL, CONTACT_EMAIL } from "@/config/site";
-
-const Footer = dynamic(() =>
-  import("@/components/Footer").then((mod) => mod.Footer)
-);
 
 const highlights = [
   { label: "Time Saved Weekly", value: "15–20 hrs", icon: Clock },

@@ -1,7 +1,5 @@
-import dynamic from "next/dynamic";
-
-const Pricing = dynamic(() => import("@/components/Pricing").then(mod => mod.Pricing));
-const Footer = dynamic(() => import("@/components/Footer").then(mod => mod.Footer));
+import { Pricing } from "@/components/Pricing";
+import { Footer } from "@/components/Footer";
 
 export default function PricingPage() {
   return (

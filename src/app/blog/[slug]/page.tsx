@@ -2,11 +2,9 @@ import { getBlogPosts, getBlogPostBySlug } from "@/lib/blog";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import Link from "next/link";
-import dynamic from "next/dynamic";
+import { Footer } from "@/components/Footer";
 import { ArrowLeft } from "lucide-react";
 import { ComponentProps } from "react";
-
-const Footer = dynamic(() => import("@/components/Footer").then(mod => mod.Footer));
 
 export async function generateStaticParams() {
   const posts = getBlogPosts();

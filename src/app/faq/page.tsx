@@ -1,7 +1,5 @@
-import dynamic from "next/dynamic";
-
-const FAQ = dynamic(() => import("@/components/FAQ").then(mod => mod.FAQ));
-const Footer = dynamic(() => import("@/components/Footer").then(mod => mod.Footer));
+import { FAQ } from "@/components/FAQ";
+import { Footer } from "@/components/Footer";
 
 export default function FAQPage() {
   return (

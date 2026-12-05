@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -15,9 +14,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { TrackerPreview } from "@/components/TrackerPreview";
+import { Footer } from "@/components/Footer";
 import { getWhatsAppUrl } from "@/config/site";
-
-const Footer = dynamic(() => import("@/components/Footer").then((mod) => mod.Footer));
 
 const workflowSteps = [
   {

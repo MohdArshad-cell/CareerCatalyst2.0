@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -13,11 +12,8 @@ import {
   UserCheck,
 } from "lucide-react";
 import Link from "next/link";
+import { Footer } from "@/components/Footer";
 import { getWhatsAppUrl } from "@/config/site";
-
-const Footer = dynamic(() =>
-  import("@/components/Footer").then((mod) => mod.Footer)
-);
 
 const alignmentChecklist = [
   {
