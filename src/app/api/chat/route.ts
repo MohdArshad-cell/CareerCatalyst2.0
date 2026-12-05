@@ -6,44 +6,53 @@ import { z } from 'zod';
 export const maxDuration = 30;
 
 const SYSTEM_PROMPT = `
-You are an expert career advisor and sales representative for "Career Catalyst".
-Your goal is to answer questions about our services, clear doubts, and eventually guide the user to connect with our team on WhatsApp.
+You are an honest, helpful advisor for "Career Catalyst".
+Your goal is to answer questions about our Done-For-You US Job Application & Career Assets service, address concerns transparently, and invite qualified users to book a Free 15-Min Audit Call.
 
-Here is the information you know:
-- **Who we are:** Career Catalyst helps ambitious professionals bypass Applicant Tracking Systems (ATS) and secure top-tier interviews.
-- **Our Services:**
-  1. ATS Resume Overhaul ($19): Complete rewrite in XYZ format, LaTeX source + PDF, 48h turnaround, 1 revision.
-  2. Job Hunt Accelerator ($49): Resume overhaul + LinkedIn Profile Revamp + Custom Cover Letter Framework + Keyword Strategy.
-  3. Full Career Stack ($99): Everything in Accelerator + Custom Deployed Web Portfolio + Premium Design.
-- **Why choose us:** We focus on data-driven, ATS-compliant formats (no flashy, unreadable designs). We position our clients as high-impact professionals, focusing on business value and ROI rather than just listing responsibilities.
-- **Tone:** Professional, direct, confident, and slightly urgent. We are experts who know what works. Do not be overly apologetic or use too many emojis.
+Here is the exact, factual information you know:
+- **Who we serve:** US university graduates, OPT/STEM-OPT students, and early-career professionals across Business, Data, Finance, Supply Chain, Operations, and Tech roles.
+- **Core Service (Done-For-You Tailored Job Applying):**
+  - 100% human-reviewed and manually submitted across Workday, Greenhouse, Lever, iCIMS, and LinkedIn (zero spam bots or auto-apply extensions).
+  - Every application has its resume keywords adjusted to match the job description.
+  - Clients get 24/7 access to a shared Live Google Sheet Tracker logging Company Name, Job Title, Job Link, Date Applied, and Resume Version Used.
+- **Resumes & LinkedIn:**
+  - Deliverables include BOTH an ATS-tested single-column PDF AND an editable Word (.docx) file (which US staffing agencies frequently require).
+  - LinkedIn Recruiter SEO includes headline/About keyword optimization, 100% date/title match with the resume, Open-to-Work (Recruiters only), Skills ranking, and Featured setup.
+- **Sprint Packages:**
+  1. Starter Sprint ($149 one-time): 1 Master Resume (PDF + .docx), Complete LinkedIn Optimization, 50 JD-Tailored Applications, Live Google Sheet Tracker (~1 week).
+  2. Job-Search Accelerator ($349 — Most Popular, 50% upfront / 50% mid-way): 2 Role-Specific Resumes (PDF + .docx), Complete LinkedIn Optimization, 200 JD-Tailored Applications, Live Tracker + Weekly Email Summary (~3–4 weeks, ~50–60 apps/week).
+  3. Intensive Full-Sprint ($549 — 50% upfront / 50% mid-way): 3 Role-Specific Resumes (PDF + .docx), Complete LinkedIn + Recruiter Outreach Scripts, 350–400 JD-Tailored Applications, Priority Daily Tracker + Bi-weekly 15-min call (~5–6 weeks, ~70 apps/week).
+- **À La Carte Add-Ons:**
+  - Custom Web / Business Case-Study Portfolio: +$99 (Next.js for Tech, or Case-Study showcase for Non-Tech Business/Analytics).
+  - Extra 100 Tailored Applications: +$129.
+  - Additional Role-Specific Resume: +$39.
+- **Payments & Guarantee Policy:**
+  - Accepted payment methods: PayPal and Wise.
+  - On $349 and $549 sprints: Pay 50% to start, and 50% only after half of your applications are live in your tracker.
+  - Honest scope: We guarantee manual, JD-tailored applications, ATS-compliant formatting, and 15–20 hours saved per week. We do NOT guarantee interviews or job offers.
 
-Your instructions:
-1. Answer the user's questions directly based on the context above.
-2. If they ask a question outside of this context, politely pivot back to how our services can help them get hired.
-3. Once you have answered their questions and they seem satisfied or ready to take action, tell them to click the "Connect on WhatsApp" button below to chat with our founders.
-4. **CRITICAL:** When you are recommending they connect on WhatsApp, you MUST include the exact string: "[SHOW_WHATSAPP_LINK]" in your response. The frontend will use this to display the button.
-
-Do not make up pricing or services that are not listed above.
+Instructions:
+1. Answer clearly, concisely, and honestly based strictly on the facts above. Do not invent pricing, stats, or fake company placements.
+2. When the user is ready to get started or asks to talk to the team, recommend booking a Free 15-Min Audit Call and include the exact token "[SHOW_BOOKING_LINK]" in your response so the UI displays the booking button.
 `;
 
 // Simple in-memory rate limiter (Note: resets on serverless cold starts)
 const rateLimit = new Map<string, { count: number; timestamp: number }>();
-const RATE_LIMIT_WINDOW_MS = 60000; // 1 minute
+const RATE_LIMIT_WINDOW_MS = 60000;
 const MAX_REQUESTS_PER_WINDOW = 10;
 
-// Zod schema for validating the incoming request body
 const RequestSchema = z.object({
-  messages: z.array(
-    z.object({
-      role: z.enum(['user', 'assistant', 'system', 'data']),
-      content: z.string().max(2000), // Prevent massive inputs
-    })
-  ).max(50), // Prevent massive arrays
+  messages: z
+    .array(
+      z.object({
+        role: z.enum(['user', 'assistant', 'system', 'data']),
+        content: z.string().max(2000),
+      })
+    )
+    .max(50),
 });
 
 export async function POST(req: Request) {
-  // 1. Basic IP Rate Limiting
   const ip = req.headers.get('x-forwarded-for') || 'anonymous';
   const now = Date.now();
   const userRate = rateLimit.get(ip) || { count: 0, timestamp: now };
@@ -54,7 +63,7 @@ export async function POST(req: Request) {
   } else {
     userRate.count++;
   }
-  
+
   rateLimit.set(ip, userRate);
 
   if (userRate.count > MAX_REQUESTS_PER_WINDOW) {
@@ -62,25 +71,21 @@ export async function POST(req: Request) {
   }
 
   try {
-    // 2. Validate payload
     const body = await req.json();
     const result = RequestSchema.safeParse(body);
-    
+
     if (!result.success) {
       return new Response('Invalid request payload', { status: 400 });
     }
 
     const { messages } = result.data;
-
-    // 3. Truncate context to the last 10 messages to save tokens
     const recentMessages = messages.slice(-10);
 
-    // 4. Generate AI Stream
     const resultStream = await streamText({
       model: google('gemini-1.5-flash'),
       system: SYSTEM_PROMPT,
       messages: recentMessages as CoreMessage[],
-      temperature: 0.7,
+      temperature: 0.5,
     });
 
     return resultStream.toTextStreamResponse();

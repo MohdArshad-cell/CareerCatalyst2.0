@@ -2,34 +2,44 @@
 
 import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
-import { Terminal, Code2, Users, Target, ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  Calendar,
+  Clock,
+  FileCheck2,
+  FileSpreadsheet,
+  Mail,
+  ShieldCheck,
+} from "lucide-react";
+import { CAL_BOOKING_URL, CONTACT_EMAIL } from "@/config/site";
 
-const Footer = dynamic(() => import("@/components/Footer").then(mod => mod.Footer));
+const Footer = dynamic(() =>
+  import("@/components/Footer").then((mod) => mod.Footer)
+);
 
-const stats = [
-  { label: "Professionals Placed", value: "100+", icon: Users },
-  { label: "Interview Rate Increase", value: "300%", icon: Target },
-  { label: "Resumes Overhauled", value: "1M+", icon: Code2 },
-  { label: "ATS Systems Cracked", value: "50+", icon: Terminal },
+const highlights = [
+  { label: "Time Saved Weekly", value: "15–20 hrs", icon: Clock },
+  { label: "Manual Portal Submissions", value: "100%", icon: ShieldCheck },
+  { label: "Resume Deliverables", value: "PDF + .docx", icon: FileCheck2 },
+  { label: "Live Google Sheet Tracker", value: "24/7", icon: FileSpreadsheet },
 ];
 
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-background relative z-10 overflow-x-hidden pt-24 md:pt-32">
-      {/* Background Effects */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1200px] h-[600px] bg-primary-900/10 blur-[150px] rounded-full pointer-events-none z-0" />
       <div className="absolute top-40 right-[-10%] w-[500px] h-[500px] bg-accent-900/10 blur-[120px] rounded-full pointer-events-none z-0" />
 
       <section className="py-16 md:py-24 relative z-10 max-w-6xl mx-auto px-6 md:px-12">
         {/* Header */}
-        <div className="text-center max-w-4xl mx-auto mb-24 flex flex-col items-center">
+        <div className="text-center max-w-4xl mx-auto mb-20 flex flex-col items-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-zinc-300 text-xs font-mono uppercase tracking-widest mb-8 backdrop-blur-md"
           >
             <span className="w-2 h-2 rounded-full bg-primary-500 animate-pulse" />
-            Our Story
+            Why Career Catalyst Exists
           </motion.div>
 
           <motion.h1
@@ -37,121 +47,141 @@ export default function AboutPage() {
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-8 leading-[1.1]"
           >
-            We got tired of seeing <br className="hidden md:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-orange-400">brilliant professionals</span> rejected by <br className="hidden md:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 via-accent-400 to-emerald-400">mindless algorithms.</span>
+            Qualified US grads shouldn&apos;t burn{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-orange-400">
+              20 hours a week
+            </span>{" "}
+            fighting{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 via-accent-400 to-emerald-400">
+              Workday forms.
+            </span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-xl md:text-2xl text-zinc-400 max-w-3xl mx-auto leading-relaxed font-light"
+            className="text-lg md:text-xl text-zinc-400 max-w-3xl mx-auto leading-relaxed font-light"
           >
-            So we reverse-engineered the hiring system to give you the exact assets that force recruiters to pay attention.
+            We help US university graduates, OPT/STEM-OPT candidates, and early-career professionals get their resumes ATS-ready, align their LinkedIn, and keep consistent, high-quality applications going out every week.
           </motion.p>
         </div>
 
         {/* Narrative Split */}
-        <div className="grid md:grid-cols-2 gap-16 items-center mb-32">
+        <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center mb-24">
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             className="relative"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-primary-500/10 to-accent-500/10 rounded-[2rem] blur-2xl" />
-            <div className="relative bg-black/50 border border-white/10 p-8 md:p-12 rounded-[2rem] backdrop-blur-xl">
-              <div className="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 mb-8">
-                <Terminal className="w-6 h-6 text-primary-400" />
+            <div className="relative bg-black/60 border border-white/10 p-8 md:p-10 rounded-[2rem] backdrop-blur-xl">
+              <div className="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 mb-6">
+                <FileSpreadsheet className="w-6 h-6 text-primary-400" />
               </div>
-              <h3 className="text-3xl font-bold text-white mb-6">The System is Broken.</h3>
-              <div className="space-y-6 text-zinc-400 leading-relaxed font-light text-lg">
+              <h2 className="text-2xl md:text-3xl font-bold text-white mb-5">
+                Why Good Candidates Burn Out
+              </h2>
+              <div className="space-y-4 text-zinc-400 leading-relaxed font-light text-base">
                 <p>
-                  We are former industry insiders—hiring managers, recruiters, and professionals who have sat on the other side of the table at top-tier companies.
+                  Between classes, part-time work, networking, and interview prep, most US grads can only submit a handful of tailored applications a week.
                 </p>
                 <p>
-                  Every day, we watched Applicant Tracking Systems (ATS) automatically trash resumes from incredibly talented candidates simply because they used a two-column PDF format, or lacked the exact boolean keywords the recruiter typed into LinkedIn.
+                  Others try &quot;one-click&quot; bots that spam a generic PDF to irrelevant roles—or pay agencies that promise guaranteed jobs and vanish.
                 </p>
                 <p className="text-white font-medium">
-                  The hiring process isn&apos;t a meritocracy anymore. It&apos;s a search engine optimization game.
+                  You don&apos;t need magic promises. You need clean role-specific assets and disciplined weekly execution you can verify in real time.
                 </p>
               </div>
             </div>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             className="space-y-8"
           >
-            <div className="pl-6 border-l-2 border-primary-500/30">
-              <h4 className="text-xl font-bold text-white mb-3">We built the cheat code.</h4>
-              <p className="text-zinc-400 leading-relaxed">
-                We founded Career Catalyst to level the playing field. We don&apos;t just give you generic career advice. We re-engineer your profile, compile your LaTeX, and restructure your digital presence.
+            <div className="pl-6 border-l-2 border-primary-500/40">
+              <h3 className="text-xl font-bold text-white mb-2">
+                Built for Non-Tech & Tech Tracks Alike
+              </h3>
+              <p className="text-zinc-400 leading-relaxed text-sm md:text-base">
+                Whether you&apos;re applying as a Business Analyst, Data Analyst, Financial Analyst, Supply Chain Analyst, or Software Engineer, we build separate Master Resumes in both ATS-tested PDF and editable Word (.docx).
               </p>
             </div>
-            <div className="pl-6 border-l-2 border-accent-500/30">
-              <h4 className="text-xl font-bold text-white mb-3">Global Career Focus</h4>
-              <p className="text-zinc-400 leading-relaxed">
-                We specialize in helping professionals bypass intense industry gatekeeping across the global job market by making their profiles undeniable.
+            <div className="pl-6 border-l-2 border-accent-500/40">
+              <h3 className="text-xl font-bold text-white mb-2">
+                100% Manual & Tracked Daily
+              </h3>
+              <p className="text-zinc-400 leading-relaxed text-sm md:text-base">
+                Every application is submitted manually on Workday, Greenhouse, Lever, iCIMS, or LinkedIn and logged in your shared Google Sheet with the job link and resume version used.
               </p>
             </div>
-            <div className="pl-6 border-l-2 border-emerald-500/30">
-              <h4 className="text-xl font-bold text-white mb-3">No fluffy advice. Just results.</h4>
-              <p className="text-zinc-400 leading-relaxed">
-                If you are ready to stop getting ghosted and start taking interviews, we are ready to build the digital infrastructure that gets you there.
+            <div className="pl-6 border-l-2 border-emerald-500/40">
+              <h3 className="text-xl font-bold text-white mb-2">
+                50/50 Milestone Payments
+              </h3>
+              <p className="text-zinc-400 leading-relaxed text-sm md:text-base">
+                On our Accelerator ($349) and Intensive ($549) sprints, you pay 50% upfront and 50% only after half your applications are live in your tracker—zero blind trust required.
               </p>
             </div>
           </motion.div>
         </div>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-32">
-          {stats.map((stat, i) => {
-            const Icon = stat.icon;
+        {/* Grounded Highlights Grid */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-24">
+          {highlights.map((item, i) => {
+            const Icon = item.icon;
             return (
               <motion.div
-                key={stat.label}
+                key={item.label}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="bg-white/5 border border-white/10 rounded-3xl p-8 flex flex-col items-center text-center relative overflow-hidden group hover:border-primary-500/30 hover:bg-white/10 transition-colors"
+                transition={{ delay: i * 0.08 }}
+                className="bg-white/5 border border-white/10 rounded-3xl p-7 flex flex-col items-center text-center"
               >
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-1/2 bg-primary-500/20 blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity" />
-                <Icon className="w-8 h-8 text-primary-400 mb-6" />
-                <div className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-2">{stat.value}</div>
-                <div className="text-sm font-mono text-zinc-500 uppercase tracking-widest">{stat.label}</div>
+                <Icon className="w-7 h-7 text-primary-400 mb-5" />
+                <div className="text-3xl md:text-4xl font-bold text-white tracking-tight mb-2">
+                  {item.value}
+                </div>
+                <div className="text-xs font-mono text-zinc-400 uppercase tracking-wider">
+                  {item.label}
+                </div>
               </motion.div>
             );
           })}
         </div>
 
         {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="relative bg-gradient-to-br from-zinc-900 to-black border border-white/10 rounded-[3rem] p-12 md:p-20 text-center overflow-hidden shadow-2xl"
-        >
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(99,102,241,0.15)_0%,transparent_70%)] pointer-events-none" />
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight relative z-10">Let&apos;s rewrite your narrative.</h2>
-          <p className="text-lg md:text-xl text-zinc-400 mb-10 max-w-2xl mx-auto font-light relative z-10">
-            Reach out directly on WhatsApp to discuss your career goals. We&apos;ll tell you exactly what you need to change to start getting interviews today.
+        <div className="relative bg-gradient-to-br from-zinc-900 to-black border border-white/10 rounded-[2.5rem] p-10 md:p-16 text-center overflow-hidden shadow-2xl">
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-5 tracking-tight">
+            Let&apos;s audit your current setup.
+          </h2>
+          <p className="text-lg text-zinc-400 mb-9 max-w-2xl mx-auto font-light">
+            Book a free 15-minute call to review your resume, target roles, and sprint fit—or email us directly.
           </p>
-          <a 
-            href="https://wa.me/917887096421?text=Hi,%20I'm%20ready%20to%20transform%20my%20career%20assets." 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-primary-600 hover:bg-primary-500 text-white font-bold text-lg rounded-full transition-all shadow-[0_0_30px_rgba(99,102,241,0.3)] hover:shadow-[0_0_50px_rgba(99,102,241,0.5)] hover:-translate-y-1 relative z-10 group"
-          >
-            Chat with our Founders
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </a>
-        </motion.div>
-
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <a
+              href={CAL_BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-primary-600 hover:bg-primary-500 text-white font-bold text-base rounded-2xl transition-all shadow-[0_0_30px_rgba(99,102,241,0.3)] group"
+            >
+              <Calendar className="w-5 h-5" />
+              Book Free 15-Min Call
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </a>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-base rounded-2xl transition-all"
+            >
+              <Mail className="w-5 h-5" />
+              {CONTACT_EMAIL}
+            </a>
+          </div>
+        </div>
       </section>
 
       <Footer />

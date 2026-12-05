@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Play, RotateCcw, AlertTriangle, CheckCircle2 } from "lucide-react";
+import { Calendar } from "lucide-react";
 import Link from "next/link";
+import { CAL_BOOKING_URL } from "@/config/site";
 
 import { atsStandardLogs as standardLogs, atsOptimizedLogs as optimizedLogs } from "@/data/constants";
 
@@ -68,7 +70,7 @@ export function ATSScanner() {
           {/* Standard Resume Terminal */}
           <div className="bg-black border border-zinc-800 rounded-2xl overflow-hidden shadow-2xl flex flex-col relative group">
             <div className="bg-zinc-900 border-b border-zinc-800 p-4 flex items-center justify-between">
-              <div className="text-xs font-mono text-zinc-400">Standard Word Resume</div>
+              <div className="text-xs font-mono text-zinc-400">Multi-Column / Canva Resume</div>
               <AlertTriangle className="w-4 h-4 text-red-500" />
             </div>
             <div className="p-6 font-mono text-sm leading-loose h-72 overflow-y-auto">
@@ -106,7 +108,7 @@ export function ATSScanner() {
           <div className="bg-black border border-emerald-900/50 rounded-2xl overflow-hidden shadow-[0_0_50px_rgba(16,185,129,0.15)] flex flex-col relative group">
             <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/10 to-transparent pointer-events-none" />
             <div className="bg-zinc-900 border-b border-emerald-900/30 p-4 flex items-center justify-between relative z-10">
-              <div className="text-xs font-mono text-emerald-400">Career Catalyst Format</div>
+              <div className="text-xs font-mono text-emerald-400">Single-Column ATS (PDF + .docx)</div>
               <CheckCircle2 className="w-4 h-4 text-emerald-500" />
             </div>
             <div className="p-6 font-mono text-sm leading-loose h-72 overflow-y-auto relative z-10">
@@ -133,8 +135,8 @@ export function ATSScanner() {
                 animate={{ opacity: 1, scale: 1 }}
                 className="absolute inset-0 bg-black/80 backdrop-blur-sm flex flex-col items-center justify-center z-20"
               >
-                <div className="text-emerald-400 font-bold text-5xl md:text-8xl tracking-tighter mb-4 drop-shadow-[0_0_30px_rgba(52,211,153,0.5)]">98%</div>
-                <div className="text-white font-mono uppercase tracking-widest text-xs md:text-sm bg-emerald-500/20 border border-emerald-500/30 px-4 py-1.5 rounded-full">Top Candidate</div>
+                <div className="text-emerald-400 font-bold text-5xl md:text-8xl tracking-tighter mb-4 drop-shadow-[0_0_30px_rgba(52,211,153,0.5)]">96%</div>
+                <div className="text-white font-mono uppercase tracking-widest text-xs md:text-sm bg-emerald-500/20 border border-emerald-500/30 px-4 py-1.5 rounded-full">ATS Parse Verified</div>
               </motion.div>
             )}
           </div>
@@ -142,14 +144,25 @@ export function ATSScanner() {
 
         {/* Subtle CTA */}
         {standardIndex === standardLogs.length && optimizedIndex === optimizedLogs.length && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-12 text-center"
+            className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4"
           >
-            <Link href="/pricing" className="text-zinc-400 hover:text-white transition-colors border-b border-zinc-700 hover:border-white pb-1 font-medium inline-flex items-center gap-2">
-              Don&apos;t let your resume be the one on the left
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            <a
+              href={CAL_BOOKING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary-600 hover:bg-primary-500 text-white text-sm font-semibold transition-all"
+            >
+              <Calendar className="w-4 h-4" />
+              Book Free 15-Min Call
+            </a>
+            <Link
+              href="/pricing"
+              className="text-zinc-400 hover:text-white transition-colors border-b border-zinc-700 hover:border-white pb-1 font-medium text-sm"
+            >
+              View Sprint Packages
             </Link>
           </motion.div>
         )}

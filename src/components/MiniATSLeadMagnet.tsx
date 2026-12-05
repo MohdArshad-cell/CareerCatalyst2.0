@@ -2,20 +2,27 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, ArrowRight, CheckCircle2, ChevronRight } from "lucide-react";
+import {
+  ArrowRight,
+  Calendar,
+  CheckCircle2,
+  ChevronRight,
+  Sparkles,
+} from "lucide-react";
+import Link from "next/link";
+import { CAL_BOOKING_URL } from "@/config/site";
+
 export function MiniATSLeadMagnet() {
   const [inputText, setInputText] = useState("");
   const [status, setStatus] = useState<"idle" | "scanning" | "done">("idle");
   const [scanStep, setScanStep] = useState(0);
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
 
   const mockSteps = [
-    "Analyzing semantic structure...",
-    "Extracting weak action verbs...",
-    "Injecting quantifiable metrics...",
-    "Mapping to XYZ format...",
-    "Finalizing ATS compatibility..."
+    "Analyzing JD alignment & verb strength...",
+    "Identifying missing measurable outcomes...",
+    "Injecting role-specific keywords...",
+    "Structuring for Workday & Greenhouse parsing...",
+    "Finalizing impact bullet...",
   ];
 
   const handleOptimize = () => {
@@ -23,39 +30,37 @@ export function MiniATSLeadMagnet() {
     setStatus("scanning");
     setScanStep(0);
 
-    // Simulate scanning progress
     mockSteps.forEach((_, idx) => {
       setTimeout(() => {
         setScanStep(idx + 1);
         if (idx === mockSteps.length - 1) {
-          setTimeout(() => setStatus("done"), 600);
+          setTimeout(() => setStatus("done"), 500);
         }
-      }, (idx + 1) * 800);
+      }, (idx + 1) * 600);
     });
   };
 
-  const handleEmailSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email) return;
-    setSubmitted(true);
-    // In reality, send email to backend here
-  };
-
   return (
-    <section id="audit" className="py-24 relative overflow-hidden bg-black border-y border-white/5">
+    <section
+      id="audit"
+      className="py-24 relative overflow-hidden bg-black border-y border-white/5"
+    >
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(99,102,241,0.05)_0%,transparent_70%)] pointer-events-none" />
-      
+
       <div className="max-w-4xl mx-auto px-6 md:px-12 relative z-10">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight">
-            Try the <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-accent-400">Mini-ATS Optimizer</span>
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-5 tracking-tight">
+            Preview How We{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-accent-400">
+              Rewrite Resume Bullets
+            </span>
           </h2>
-          <p className="text-lg text-zinc-400">
-            Paste a weak resume bullet point below, and watch our ATS simulator rewrite it into a high-impact XYZ format.
+          <p className="text-base md:text-lg text-zinc-400 max-w-2xl mx-auto">
+            Paste a generic internship or job bullet below to see how we convert passive duties into JD-aligned, metric-driven US resume impact.
           </p>
         </div>
 
-        <div className="bg-zinc-950/50 backdrop-blur-xl border border-white/10 p-6 md:p-10 rounded-3xl shadow-2xl">
+        <div className="bg-zinc-950/70 backdrop-blur-xl border border-white/10 p-6 md:p-10 rounded-3xl shadow-2xl">
           <AnimatePresence mode="wait">
             {status === "idle" && (
               <motion.div
@@ -69,21 +74,21 @@ export function MiniATSLeadMagnet() {
                   <textarea
                     value={inputText}
                     onChange={(e) => setInputText(e.target.value)}
-                    placeholder="e.g., Helped fix issues in the project and improved performance..."
-                    className="w-full bg-black/50 border border-white/10 rounded-2xl p-6 text-zinc-300 placeholder:text-zinc-600 focus:outline-none focus:border-primary-500/50 focus:ring-1 focus:ring-primary-500/50 transition-all resize-none min-h-[120px]"
+                    placeholder="e.g., Helped the operations team with weekly Excel spreadsheets and tracked vendor orders..."
+                    className="w-full bg-black/60 border border-white/10 rounded-2xl p-6 text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-primary-500/50 focus:ring-1 focus:ring-primary-500/50 transition-all resize-none min-h-[120px]"
                   />
                   <div className="absolute bottom-4 right-4 text-xs font-mono text-zinc-600">
                     {inputText.length} chars
                   </div>
                 </div>
-                
+
                 <button
                   onClick={handleOptimize}
                   disabled={!inputText.trim()}
                   className="w-full py-4 bg-primary-600 hover:bg-primary-500 disabled:bg-zinc-800 disabled:text-zinc-500 disabled:cursor-not-allowed text-white font-bold rounded-2xl transition-all flex items-center justify-center gap-2 shadow-[0_0_30px_rgba(99,102,241,0.2)] disabled:shadow-none uppercase tracking-widest text-sm"
                 >
                   <Sparkles className="w-5 h-5" />
-                  Optimize Bullet Point
+                  Preview Impact Rewrite
                 </button>
               </motion.div>
             )}
@@ -91,14 +96,14 @@ export function MiniATSLeadMagnet() {
             {status === "scanning" && (
               <motion.div
                 key="scanning"
-                initial={{ opacity: 0, scale: 0.95 }}
+                initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 1.05 }}
+                exit={{ opacity: 0, scale: 1.02 }}
                 className="bg-black border border-zinc-800 rounded-2xl p-6 h-[200px] flex flex-col justify-center"
               >
-                <div className="font-mono text-sm text-zinc-500 mb-4 flex items-center gap-2">
+                <div className="font-mono text-xs text-zinc-500 mb-4 flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-primary-500 animate-pulse" />
-                  SYSTEM_OPTIMIZING...
+                  REWRITING_FOR_ATS...
                 </div>
                 <div className="space-y-2">
                   {mockSteps.slice(0, scanStep).map((step, idx) => (
@@ -108,7 +113,7 @@ export function MiniATSLeadMagnet() {
                       animate={{ opacity: 1, x: 0 }}
                       className="font-mono text-xs md:text-sm text-emerald-400 flex items-center gap-2"
                     >
-                      <ChevronRight className="w-4 h-4" />
+                      <ChevronRight className="w-4 h-4 shrink-0" />
                       {step}
                     </motion.div>
                   ))}
@@ -124,71 +129,65 @@ export function MiniATSLeadMagnet() {
                 className="flex flex-col gap-8"
               >
                 <div className="grid md:grid-cols-2 gap-6">
-                  {/* Before */}
-                  <div className="bg-black/40 border border-red-900/30 rounded-2xl p-6 relative">
-                    <div className="absolute top-0 right-8 -translate-y-1/2 bg-red-500/20 text-red-400 border border-red-500/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest">
-                      Before (12% Match)
+                  <div className="bg-black/50 border border-red-900/40 rounded-2xl p-6 relative">
+                    <div className="inline-block mb-3 bg-red-500/20 text-red-400 border border-red-500/30 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest">
+                      Before (Passive Duty)
                     </div>
-                    <p className="text-zinc-500 text-sm mt-2">
+                    <p className="text-zinc-400 text-sm leading-relaxed">
                       &quot;{inputText}&quot;
                     </p>
                   </div>
-                  
-                  {/* After */}
+
                   <div className="bg-emerald-950/20 border border-emerald-900/50 rounded-2xl p-6 relative shadow-[0_0_30px_rgba(16,185,129,0.1)]">
-                    <div className="absolute top-0 right-8 -translate-y-1/2 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3" /> After (98% Match)
+                    <div className="inline-flex items-center gap-1.5 mb-3 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest">
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      Sample Rewrite (JD-Aligned)
                     </div>
-                    <p className="text-zinc-200 text-sm font-medium leading-relaxed mt-2">
-                      &quot;Resolved 50+ high-priority issues, reducing error rate by 15% and improving overall user retention across 10,000+ active sessions.&quot;
+                    <p className="text-zinc-200 text-sm font-medium leading-relaxed">
+                      &quot;Automated weekly KPI reporting across 140+ supplier orders using Excel (PivotTables) & SQL, reducing manual prep time by 35% and flagging stockout risks early.&quot;
                     </p>
                   </div>
                 </div>
 
                 <div className="w-full h-px bg-white/10" />
 
-                <div className="bg-primary-950/30 border border-primary-900/50 rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-8">
+                <div className="bg-primary-950/30 border border-primary-900/50 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
                   <div>
-                    <h3 className="text-xl font-bold text-white mb-2">Want the full cheat sheet?</h3>
-                    <p className="text-zinc-400 text-sm max-w-sm">
-                      Get 50+ plug-and-play XYZ bullet points for diverse professional roles delivered straight to your inbox.
+                    <h3 className="text-xl font-bold text-white mb-2">
+                      Want us to rewrite your full resume & apply for you?
+                    </h3>
+                    <p className="text-zinc-400 text-sm max-w-md">
+                      Get 1–3 role-specific resumes (PDF + .docx) plus 50–400 manually submitted applications tracked daily.
                     </p>
                   </div>
-                  
-                  <div className="w-full md:w-auto flex-shrink-0">
-                    {!submitted ? (
-                      <form onSubmit={handleEmailSubmit} className="flex flex-col sm:flex-row gap-3 w-full">
-                        <input
-                          type="email"
-                          required
-                          placeholder="Enter your email"
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          className="bg-black border border-white/20 rounded-xl px-4 py-3 text-white placeholder:text-zinc-500 focus:outline-none focus:border-primary-500 w-full md:w-64"
-                        />
-                        <button
-                          type="submit"
-                          className="bg-white text-black font-bold rounded-xl px-6 py-3 hover:bg-zinc-200 transition-colors flex items-center justify-center gap-2 w-full sm:w-auto whitespace-nowrap"
-                        >
-                          Send Templates <ArrowRight className="w-4 h-4" />
-                        </button>
-                      </form>
-                    ) : (
-                      <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-6 py-3 rounded-xl flex items-center justify-center gap-2 font-bold w-full md:w-auto">
-                        <CheckCircle2 className="w-5 h-5" />
-                        Sent to your inbox!
-                      </div>
-                    )}
+
+                  <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
+                    <a
+                      href={CAL_BOOKING_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-primary-600 hover:bg-primary-500 text-white font-bold text-sm rounded-xl transition-all whitespace-nowrap"
+                    >
+                      <Calendar className="w-4 h-4" />
+                      Book Free 15-Min Call
+                    </a>
+                    <Link
+                      href="/pricing"
+                      className="inline-flex items-center justify-center gap-1.5 px-5 py-3.5 bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 font-semibold text-sm rounded-xl transition-all whitespace-nowrap"
+                    >
+                      View Pricing
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
                   </div>
                 </div>
-                
+
                 <button
                   onClick={() => {
                     setStatus("idle");
                     setInputText("");
                     setScanStep(0);
                   }}
-                  className="text-zinc-500 hover:text-white text-sm transition-colors text-center font-mono mt-4"
+                  className="text-zinc-500 hover:text-white text-sm transition-colors text-center font-mono"
                 >
                   [ Try another bullet point ]
                 </button>

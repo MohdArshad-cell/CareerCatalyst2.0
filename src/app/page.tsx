@@ -4,7 +4,7 @@ import { Proof } from "@/components/Proof";
 import dynamic from "next/dynamic";
 
 const MiniATSLeadMagnet = dynamic(() => import("@/components/MiniATSLeadMagnet").then(mod => mod.MiniATSLeadMagnet));
-const Testimonials = dynamic(() => import("@/components/Testimonials").then(mod => mod.Testimonials));
+const Process = dynamic(() => import("@/components/Process").then(mod => mod.Process));
 const Footer = dynamic(() => import("@/components/Footer").then(mod => mod.Footer));
 
 export default function Home() {
@@ -13,7 +13,7 @@ export default function Home() {
       <Hero />
       <Proof />
       <MiniATSLeadMagnet />
-      <Testimonials />
+      <Process />
       <Footer />
     </main>
   );

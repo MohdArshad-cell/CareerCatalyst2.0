@@ -1,166 +1,215 @@
 "use client";
 
-
 import { motion } from "framer-motion";
-import { CheckCircle2, Tag } from "lucide-react";
+import {
+  ArrowRight,
+  Calendar,
+  CheckCircle2,
+  CreditCard,
+  PlusCircle,
+  ShieldAlert,
+  ShieldCheck,
+  Tag,
+} from "lucide-react";
+import Link from "next/link";
 import { TiltCard } from "./TiltCard";
+import { ACCEPTED_PAYMENT_METHODS, CAL_BOOKING_URL } from "@/config/site";
 
-const oneTimeTiers = [
+const sprintTiers = [
   {
-    name: "ATS Resume Overhaul",
-    price: "$19",
-    roi: "< cost of one DoorDash order",
-    description: "Perfect for candidates who just need to beat the filters.",
-    features: [
-      "Full bullet point rewrite (XYZ format)",
-      "LaTeX source code + PDF",
-      "48h turnaround",
-      "1 revision round"
-    ],
+    name: "Starter Sprint",
+    badge: null,
+    price: "$149",
+    billingNote: "one-time",
+    bestFor: "Testing the service or a light job search",
+    timeline: "~1 Week",
     highlighted: false,
-    cta: "Get ATS Resume",
-    billingCycle: "/one-time"
+    rows: [
+      { label: "ATS Resumes", value: "1 Master Resume (PDF + .docx)" },
+      { label: "LinkedIn Revamp", value: "Complete Profile Optimization" },
+      { label: "Tailored Applications", value: "50 JD-Tailored Applications" },
+      { label: "Tracking", value: "Live Google Sheet Tracker" },
+      { label: "Timeline", value: "~1 Week" },
+    ],
+    cta: "Book Free 15-Min Call",
   },
   {
-    name: "Job Hunt Accelerator",
-    price: "$49",
-    roi: "< 0.05% of a typical senior salary",
-    description: "The sweet spot. Complete profile overhaul for maximum visibility.",
-    features: [
-      "ATS Resume Overhaul (Everything in Tier 1)",
-      "Complete LinkedIn Profile Revamp",
-      "Custom Cover Letter Framework",
-      "Keyword Strategy Guide"
-    ],
+    name: "Job-Search Accelerator",
+    badge: "Most Popular",
+    price: "$349",
+    billingNote: "50% upfront, 50% mid-way",
+    bestFor: "Final-year & OPT students (Main Seller)",
+    timeline: "~3–4 Weeks (~50–60 apps/week)",
     highlighted: true,
-    cta: "Start the Accelerator",
-    billingCycle: "/one-time"
+    rows: [
+      { label: "ATS Resumes", value: "2 Role-Specific Resumes (PDF + .docx)" },
+      { label: "LinkedIn Revamp", value: "Complete Profile Optimization" },
+      { label: "Tailored Applications", value: "200 JD-Tailored Applications" },
+      { label: "Tracking", value: "Live Tracker + Weekly Email Summary" },
+      { label: "Timeline", value: "~3–4 Weeks (~50–60 apps/week)" },
+    ],
+    cta: "Book Free 15-Min Call",
   },
   {
-    name: "Full Career Stack",
-    price: "$99",
-    roi: "< 0.1% of a typical senior salary",
-    description: "The ultimate package. A complete digital professional footprint.",
-    features: [
-      "Resume + LinkedIn + Cover Letter",
-      "Custom Deployed Web Portfolio",
-      "Premium Design & Architecture",
-      "Custom Domain setup guide"
-    ],
+    name: "Intensive Full-Sprint",
+    badge: null,
+    price: "$549",
+    billingNote: "50% upfront, 50% mid-way",
+    bestFor: "Urgent visa / OPT clock students",
+    timeline: "~5–6 Weeks (~70 apps/week)",
     highlighted: false,
-    cta: "Get the Full Stack",
-    billingCycle: "/one-time"
-  }
+    rows: [
+      { label: "ATS Resumes", value: "3 Role-Specific Resumes (PDF + .docx)" },
+      { label: "LinkedIn Revamp", value: "Complete Profile + Recruiter Outreach Scripts" },
+      { label: "Tailored Applications", value: "350–400 JD-Tailored Applications" },
+      { label: "Tracking", value: "Priority Daily Tracker + Bi-weekly 15-min Call" },
+      { label: "Timeline", value: "~5–6 Weeks (~70 apps/week)" },
+    ],
+    cta: "Book Free 15-Min Call",
+  },
 ];
 
-
+const addOns = [
+  {
+    name: "Custom Web / Case-Study Portfolio",
+    price: "+$99",
+    href: "/services/portfolio",
+  },
+  {
+    name: "Extra 100 Tailored Applications",
+    price: "+$129",
+    href: null,
+  },
+  {
+    name: "Additional Role-Specific Resume",
+    price: "+$39",
+    href: "/services/resume",
+  },
+];
 
 export function Pricing() {
-
   return (
-    <section id="pricing" className="py-16 md:py-32 relative overflow-hidden flex flex-col items-center">
-      {/* Background Glowing Orb */}
+    <section
+      id="pricing"
+      className="py-16 md:py-28 relative overflow-hidden flex flex-col items-center"
+    >
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary-900/10 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl w-full mx-auto px-6 md:px-12 relative z-10">
-        <div className="text-center max-w-4xl mx-auto mb-24 flex flex-col items-center">
+        <div className="text-center max-w-4xl mx-auto mb-16 flex flex-col items-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-zinc-300 text-xs font-mono uppercase tracking-widest mb-8 backdrop-blur-md"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-zinc-300 text-xs font-mono uppercase tracking-widest mb-6 backdrop-blur-md"
           >
             <Tag className="w-4 h-4 text-primary-400" />
-            Investment
+            Sprint Packages
           </motion.div>
 
-          <motion.h2
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-6xl font-bold tracking-tight text-white mb-6 md:mb-8"
+            className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6"
           >
-            Transparent <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 via-accent-400 to-emerald-400 drop-shadow-[0_0_30px_rgba(45,212,191,0.3)]">Pricing Packages</span>
-          </motion.h2>
+            Transparent{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 via-accent-400 to-emerald-400">
+              US Sprint Pricing
+            </span>
+          </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-xl md:text-2xl text-zinc-400 max-w-2xl mx-auto leading-relaxed font-light mb-12"
+            className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed font-light"
           >
-            No ambiguous pricing. Simple, flat-rate tiers designed for maximum ROI.
+            Built for US grads and OPT candidates who want high-volume, human-submitted applications with zero guesswork—and 50/50 split payments on multi-week sprints.
           </motion.p>
-
-
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto items-stretch relative" style={{ perspective: "2000px" }}>
-          {oneTimeTiers.map((tier, index) => (
+        {/* 3 Sprint Cards */}
+        <div
+          className="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto items-stretch relative mb-14"
+          style={{ perspective: "2000px" }}
+        >
+          {sprintTiers.map((tier, index) => (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
+              key={tier.name}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.15 }}
+              transition={{ delay: index * 0.1 }}
               className="h-full flex flex-col"
             >
               <TiltCard
-                className={`group relative rounded-3xl p-10 backdrop-blur-xl transition-all duration-500 h-full flex flex-col hover:-translate-y-4 ${tier.highlighted
-                  ? "md:-translate-y-4 shadow-[0_0_50px_rgba(99,102,241,0.3)] hover:shadow-[0_0_80px_rgba(99,102,241,0.5)] z-10"
-                  : "bg-zinc-950/50 border border-white/10 hover:border-white/20 shadow-2xl"
-                  }`}
+                className={`group relative rounded-3xl p-8 md:p-9 backdrop-blur-xl transition-all duration-300 h-full flex flex-col ${
+                  tier.highlighted
+                    ? "border border-primary-500/60 bg-gradient-to-b from-primary-950/40 to-zinc-950 shadow-[0_0_50px_rgba(99,102,241,0.22)] z-10"
+                    : "bg-zinc-950/70 border border-white/10 hover:border-white/20 shadow-2xl"
+                }`}
               >
-                {tier.highlighted && (
-                  <div className="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none z-0">
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] bg-[conic-gradient(from_0deg,transparent_0_340deg,rgba(99,102,241,1)_360deg)] animate-[spin_3s_linear_infinite]" />
-                    <div className="absolute inset-[2px] bg-zinc-950 rounded-[22px]" />
-                  </div>
-                )}
-
                 <div className="relative z-10 flex flex-col h-full">
-                  {tier.highlighted && (
-                    <div className="absolute -top-16 left-1/2 -translate-x-1/2 bg-gradient-to-r from-primary-500 to-accent-500 text-white px-6 py-1.5 rounded-full text-xs font-bold tracking-widest shadow-[0_0_20px_rgba(99,102,241,0.5)] uppercase border border-white/20 whitespace-nowrap">
-                      BEST VALUE
-                    </div>
-                  )}
-
-                  <div className="mb-8 mt-2">
-                    <h3 className="text-2xl font-bold text-white mb-3">{tier.name}</h3>
-                    <p className="text-zinc-400 text-sm h-12 leading-relaxed font-light">{tier.description}</p>
+                  <div className="flex items-center justify-between gap-2 mb-4 min-h-[28px]">
+                    <span className="text-xs font-mono uppercase tracking-wider text-zinc-400">
+                      {tier.timeline}
+                    </span>
+                    {tier.badge && (
+                      <span className="bg-primary-500/20 text-primary-300 border border-primary-500/40 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase">
+                        {tier.badge}
+                      </span>
+                    )}
                   </div>
 
-                  <div className="mb-2 flex items-baseline gap-2">
-                    <span className="text-6xl font-bold text-white tracking-tight">{tier.price}</span>
-                    <span className="text-zinc-500 font-mono text-sm">{tier.billingCycle}</span>
+                  <h2 className="text-2xl font-bold text-white mb-2">{tier.name}</h2>
+                  <p className="text-zinc-400 text-sm mb-6 font-light min-h-[40px]">
+                    <strong className="text-zinc-200 font-medium">Best for:</strong>{" "}
+                    {tier.bestFor}
+                  </p>
+
+                  <div className="mb-2 flex items-baseline gap-2.5">
+                    <span className="text-5xl font-bold text-white tracking-tight">
+                      {tier.price}
+                    </span>
+                  </div>
+                  <div className="mb-7 text-xs font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-3 py-1 rounded-lg w-fit">
+                    {tier.billingNote}
                   </div>
 
-                  <div className="mb-10 text-emerald-400 font-mono text-xs font-medium bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded w-fit">
-                    {tier.roi}
-                  </div>
-
-                  <ul className="space-y-5 mb-10 flex-grow">
-                    {tier.features.map((feature, fIndex) => (
-                      <li key={fIndex} className="flex gap-4 items-start">
-                        <CheckCircle2 className={`w-5 h-5 shrink-0 mt-0.5 ${tier.highlighted ? "text-primary-400 drop-shadow-[0_0_10px_rgba(99,102,241,0.5)]" : "text-accent-500 opacity-80"}`} />
-                        <span className="text-zinc-300 text-sm leading-relaxed">{feature}</span>
+                  <ul className="space-y-4 mb-8 flex-grow border-t border-white/10 pt-6">
+                    {tier.rows.map((row) => (
+                      <li key={row.label} className="flex gap-3 items-start">
+                        <CheckCircle2
+                          className={`w-5 h-5 shrink-0 mt-0.5 ${
+                            tier.highlighted ? "text-primary-400" : "text-emerald-400"
+                          }`}
+                        />
+                        <div className="text-sm">
+                          <span className="text-zinc-400 block text-xs font-mono uppercase tracking-wider">
+                            {row.label}
+                          </span>
+                          <span className="text-zinc-100 font-medium leading-snug">
+                            {row.value}
+                          </span>
+                        </div>
                       </li>
                     ))}
                   </ul>
 
                   <a
-                    href={`https://wa.me/917887096421?text=${encodeURIComponent(`Hi, I'm interested in the ${tier.name} package.`)}`}
+                    href={CAL_BOOKING_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`w-full mt-auto py-5 rounded-2xl font-bold transition-all flex items-center justify-center uppercase tracking-widest text-sm relative overflow-hidden ${tier.highlighted
-                      ? "bg-primary-600/20 text-primary-300 hover:text-white border border-primary-500/50 hover:bg-primary-600 shadow-[0_0_30px_rgba(99,102,241,0.2)]"
-                      : "bg-white/5 text-zinc-300 hover:text-white border border-white/10 hover:bg-white/10 hover:border-white/20"
-                      }`}
+                    className={`w-full mt-auto py-4 px-5 rounded-2xl font-semibold transition-all flex items-center justify-center gap-2 text-sm ${
+                      tier.highlighted
+                        ? "bg-primary-600 hover:bg-primary-500 text-white shadow-[0_0_30px_rgba(99,102,241,0.3)]"
+                        : "bg-white/5 hover:bg-white/10 text-white border border-white/10 hover:border-white/20"
+                    }`}
                   >
-                    {tier.highlighted && (
-                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" />
-                    )}
+                    <Calendar className="w-4 h-4" />
                     {tier.cta}
+                    <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>
               </TiltCard>
@@ -168,17 +217,91 @@ export function Pricing() {
           ))}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-16 text-center"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-red-500/10 border border-red-500/20 rounded-full">
-            <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse shadow-[0_0_8px_rgba(239,68,68,0.8)]" />
-            <span className="text-red-400 text-sm font-bold tracking-widest uppercase">Only 5 spots left this week</span>
+        {/* 1. À La Carte Add-Ons Strip */}
+        <div className="max-w-6xl mx-auto mb-8">
+          <div className="bg-zinc-950/80 border border-white/10 rounded-2xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="flex items-center gap-2.5 text-sm font-semibold text-white shrink-0">
+              <PlusCircle className="w-5 h-5 text-accent-400" />
+              <span>À La Carte Add-Ons:</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              {addOns.map((addon) =>
+                addon.href ? (
+                  <Link
+                    key={addon.name}
+                    href={addon.href}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm text-zinc-200 transition-colors"
+                  >
+                    <span>{addon.name}:</span>
+                    <strong className="text-emerald-400 font-mono">{addon.price}</strong>
+                  </Link>
+                ) : (
+                  <div
+                    key={addon.name}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs sm:text-sm text-zinc-200"
+                  >
+                    <span>{addon.name}:</span>
+                    <strong className="text-emerald-400 font-mono">{addon.price}</strong>
+                  </div>
+                )
+              )}
+            </div>
           </div>
-        </motion.div>
+        </div>
+
+        {/* 2. Payment & Trust Box + 3. No-BS Scope Clarity */}
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-6">
+          {/* Payment & Trust Box */}
+          <div className="bg-emerald-950/20 border border-emerald-500/25 rounded-2xl p-6 md:p-8 flex flex-col justify-between">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-400 mb-3">
+                <ShieldCheck className="w-4 h-4" />
+                Payment & Trust Guarantee
+              </div>
+              <h3 className="text-xl font-bold text-white mb-2">
+                50 / 50 Milestone Split on $349 & $549 Sprints
+              </h3>
+              <p className="text-sm text-zinc-300 leading-relaxed mb-6">
+                Pay <strong>50% to start</strong>, and pay the remaining{" "}
+                <strong>50% only after half your applications are live in your tracker</strong>.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-white/10">
+              <span className="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-400">
+                <CreditCard className="w-4 h-4 text-emerald-400" />
+                Accepted Methods:
+              </span>
+              {ACCEPTED_PAYMENT_METHODS.map((method) => (
+                <span
+                  key={method}
+                  className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-white font-semibold text-xs"
+                >
+                  {method}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* No-BS Scope Clarity */}
+          <div className="bg-zinc-950/80 border border-white/10 rounded-2xl p-6 md:p-8 flex flex-col justify-between">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-400 mb-3">
+                <ShieldAlert className="w-4 h-4 text-primary-400" />
+                No-BS Scope Clarity
+              </div>
+              <h3 className="text-xl font-bold text-white mb-2">
+                What We Guarantee (and What We Don&apos;t)
+              </h3>
+              <p className="text-sm text-zinc-300 leading-relaxed">
+                We guarantee manual, JD-tailored applications, ATS-compliant formatting, and 15–20 hours saved every week. Because hiring decisions depend on market demand and interview performance, we do not guarantee job offers.
+              </p>
+            </div>
+            <div className="mt-6 pt-4 border-t border-white/10 text-xs font-mono text-zinc-400">
+              Questions before starting? Book a free 15-min audit first—zero pressure.
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
