@@ -12,7 +12,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import Link from "next/link";
-import { CAL_BOOKING_URL } from "@/config/site";
+import { getWhatsAppUrl } from "@/config/site";
 
 const coreSupportingServices = [
   {
@@ -306,7 +306,9 @@ export function Services({ hideHeading = false }: { hideHeading?: boolean }) {
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
               <a
-                href={CAL_BOOKING_URL}
+                href={getWhatsAppUrl(
+                  "Hi, I'd like to book a 15-Min Call about the Portfolio / Case-Study Site (+$99) add-on."
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 border border-emerald-500/40 text-sm font-semibold text-emerald-300 hover:text-white transition-all"

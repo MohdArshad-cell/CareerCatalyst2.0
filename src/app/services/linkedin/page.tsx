@@ -13,7 +13,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import Link from "next/link";
-import { CAL_BOOKING_URL } from "@/config/site";
+import { getWhatsAppUrl } from "@/config/site";
 
 const Footer = dynamic(() =>
   import("@/components/Footer").then((mod) => mod.Footer)
@@ -286,7 +286,9 @@ export default function LinkedinServicePage() {
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <a
-              href={CAL_BOOKING_URL}
+              href={getWhatsAppUrl(
+                "Hi, I'd like to book a Free 15-Min Call for LinkedIn Recruiter SEO."
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-primary-600 hover:bg-primary-500 text-white font-bold rounded-2xl transition-all shadow-[0_0_30px_rgba(99,102,241,0.3)]"

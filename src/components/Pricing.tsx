@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { TiltCard } from "./TiltCard";
-import { ACCEPTED_PAYMENT_METHODS, CAL_BOOKING_URL } from "@/config/site";
+import { ACCEPTED_PAYMENT_METHODS, getWhatsAppUrl } from "@/config/site";
 
 const sprintTiers = [
   {
@@ -198,7 +198,9 @@ export function Pricing() {
                   </ul>
 
                   <a
-                    href={CAL_BOOKING_URL}
+                    href={getWhatsAppUrl(
+                      `Hi, I'd like to book a Free 15-Min Call for the ${tier.name} (${tier.price}) sprint.`
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`w-full mt-auto py-4 px-5 rounded-2xl font-semibold transition-all flex items-center justify-center gap-2 text-sm ${

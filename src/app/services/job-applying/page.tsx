@@ -15,7 +15,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { TrackerPreview } from "@/components/TrackerPreview";
-import { CAL_BOOKING_URL } from "@/config/site";
+import { getWhatsAppUrl } from "@/config/site";
 
 const Footer = dynamic(() => import("@/components/Footer").then((mod) => mod.Footer));
 
@@ -97,7 +97,9 @@ export default function JobApplyingServicePage() {
 
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <a
-              href={CAL_BOOKING_URL}
+              href={getWhatsAppUrl(
+                "Hi, I'd like to book a Free 15-Min Call for Done-For-You Tailored Job Applying."
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-primary-600 hover:bg-primary-500 text-white font-semibold rounded-2xl transition-all shadow-[0_0_30px_rgba(99,102,241,0.35)]"
@@ -226,7 +228,9 @@ export default function JobApplyingServicePage() {
             Book a free 15-minute audit call. We&apos;ll review your current resume, align on your target US roles, and map out your application sprint.
           </p>
           <a
-            href={CAL_BOOKING_URL}
+            href={getWhatsAppUrl(
+              "Hi, I'd like to book a Free 15-Min Call for Done-For-You Tailored Job Applying."
+            )}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-3 px-10 py-4 bg-primary-600 hover:bg-primary-500 text-white font-bold text-base rounded-2xl transition-all shadow-[0_0_30px_rgba(99,102,241,0.35)]"

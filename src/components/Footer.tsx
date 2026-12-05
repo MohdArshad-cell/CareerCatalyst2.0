@@ -69,7 +69,7 @@ export function Footer() {
               </div>
               <div className="text-left min-w-0">
                 <div className="font-semibold text-sm text-white">15-Min Strategy Call</div>
-                <div className="text-xs text-zinc-400 truncate">Schedule on Cal.com</div>
+                <div className="text-xs text-zinc-400 truncate">Book directly via WhatsApp</div>
               </div>
             </a>
 
