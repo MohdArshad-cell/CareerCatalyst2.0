@@ -1,227 +1,321 @@
 "use client";
 
-import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { FileText, Search, LayoutTemplate, CheckCircle2, ArrowUpRight } from "lucide-react";
-import React, { MouseEvent, useRef } from "react";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Briefcase,
+  CheckCircle2,
+  FileText,
+  Layers,
+  Search,
+  ShieldCheck,
+} from "lucide-react";
 import Link from "next/link";
+import { CAL_BOOKING_URL } from "@/config/site";
 
-const services = [
+const coreSupportingServices = [
   {
+    step: "Step 02",
     icon: FileText,
-    title: "High-Impact ATS Resume Overhaul",
-    price: "$19",
-    glowColor: "rgba(59, 130, 246, 0.15)", // blue-500
+    title: "Role-Specific ATS Resumes",
+    subtitle: "Multi-role targeting in PDF + Editable Word (.docx)",
     iconColor: "text-blue-400",
     bgColor: "bg-blue-500/10",
-    borderColor: "border-blue-500/20",
+    borderColor: "border-blue-500/25",
     href: "/services/resume",
     features: [
-      { label: "Format", desc: <>Industry-standard <span className="text-blue-400 font-semibold bg-blue-400/10 px-1.5 py-0.5 rounded border border-blue-400/20">clean formatting</span>.</> },
-      { label: "Content", desc: <>Action-Verb + Context + <span className="text-white font-semibold bg-white/10 px-1.5 py-0.5 rounded">Metric (XYZ Framework).</span></> },
-      { label: "Optimization", desc: <>Hard skill mapping matching <span className="text-blue-400 font-semibold bg-blue-400/10 px-1.5 py-0.5 rounded border border-blue-400/20">current Fortune 500 job descriptions.</span></> },
-    ]
+      {
+        label: "Multi-Role Targeting",
+        desc: "2–3 distinct Master Resumes built around your target tracks (e.g., Business Analyst + Financial/Operations Analyst).",
+      },
+      {
+        label: "Impact Rewrite",
+        desc: "College projects, internships, and coursework converted into quantified metrics and strong action verbs.",
+      },
+      {
+        label: "Deliverables",
+        desc: "ATS-tested single-column PDF plus an editable Word (.docx) file that US staffing agencies ask for.",
+      },
+    ],
   },
   {
+    step: "Step 03",
     icon: Search,
-    title: "LinkedIn Profile SEO & Positioning",
-    price: "$39",
-    glowColor: "rgba(99, 102, 241, 0.15)", // indigo-500
+    title: "LinkedIn Recruiter SEO",
+    subtitle: "Search-indexed profile & 100% resume parity",
     iconColor: "text-indigo-400",
     bgColor: "bg-indigo-500/10",
-    borderColor: "border-indigo-500/20",
+    borderColor: "border-indigo-500/25",
     href: "/services/linkedin",
     features: [
-      { label: "Headline & Summary", desc: <><span className="text-indigo-400 font-semibold bg-indigo-400/10 px-1.5 py-0.5 rounded border border-indigo-400/20">High-ranking search keywords</span> for top-tier global recruiters.</> },
-      { label: "Experience", desc: <>Bullet points tailored to show <span className="text-white font-semibold bg-white/10 px-1.5 py-0.5 rounded">leadership and professional depth.</span></> },
-      { label: "Featured Section", desc: <>Best projects and <span className="text-indigo-400 font-semibold bg-indigo-400/10 px-1.5 py-0.5 rounded border border-indigo-400/20">proof-of-work highlight.</span></> },
-    ]
+      {
+        label: "Headline & About Rewrite",
+        desc: "Target job titles and domain keywords structured around how US recruiters filter candidates.",
+      },
+      {
+        label: "Experience Alignment",
+        desc: "100% date and title match between your resume and LinkedIn so background checks never raise flags.",
+      },
+      {
+        label: "Profile Settings",
+        desc: "Open-to-Work (Recruiters only), top Skills ranking, and Featured work setup.",
+      },
+    ],
   },
-  {
-    icon: LayoutTemplate,
-    title: "Fast-Loading Modern Professional Portfolio",
-    price: "$69",
-    glowColor: "rgba(16, 185, 129, 0.15)", // emerald-500
-    iconColor: "text-emerald-400",
-    bgColor: "bg-emerald-500/10",
-    borderColor: "border-emerald-500/20",
-    href: "/services/portfolio",
-    features: [
-      { label: "Architecture", desc: <>Modern responsive UI <span className="text-emerald-400 font-semibold bg-emerald-400/10 px-1.5 py-0.5 rounded border border-emerald-400/20">(Next.js / Tailwind CSS).</span></> },
-      { label: "Content", desc: <>Interactive demos, live links, and <span className="text-white font-semibold bg-white/10 px-1.5 py-0.5 rounded">detailed impact breakdown.</span></> },
-      { label: "Conversion", desc: <><span className="text-emerald-400 font-semibold bg-emerald-400/10 px-1.5 py-0.5 rounded border border-emerald-400/20">Direct Calendly/email</span> contact integration.</> },
-    ]
-  }
 ];
-
-function ServiceCard({ service }: { service: typeof services[0] }) {
-  const ref = useRef<HTMLAnchorElement>(null);
-
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-
-  const mouseXSpring = useSpring(x, { stiffness: 400, damping: 40 });
-  const mouseYSpring = useSpring(y, { stiffness: 400, damping: 40 });
-
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["7deg", "-7deg"]);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-7deg", "7deg"]);
-
-  const handleMouseMove = (e: MouseEvent<HTMLAnchorElement>) => {
-    if (!ref.current) return;
-
-    const rect = ref.current.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-
-    const clientX = e.clientX - rect.left;
-    const clientY = e.clientY - rect.top;
-
-    mouseX.set(clientX);
-    mouseY.set(clientY);
-
-    const xPct = clientX / width - 0.5;
-    const yPct = clientY / height - 0.5;
-
-    x.set(xPct);
-    y.set(yPct);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  const Icon = service.icon;
-
-  return (
-    <Link href={service.href} passHref legacyBehavior>
-      <motion.a
-        ref={ref}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ delay: 0.1, duration: 0.4, ease: "easeOut" }}
-        style={{
-          rotateX,
-          rotateY,
-          transformStyle: "preserve-3d",
-        }}
-        className="block group relative rounded-[2rem] bg-zinc-950 p-8 flex flex-col border border-white/5 hover:border-white/10 transition-colors duration-300 shadow-xl"
-      >
-        {/* Dynamic Hover Spotlight */}
-        <motion.div
-          className="pointer-events-none absolute -inset-px rounded-[2rem] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          style={{
-            background: useMotionTemplate`
-              radial-gradient(
-                400px circle at ${mouseX}px ${mouseY}px,
-                ${service.glowColor},
-                transparent 80%
-              )
-            `,
-          }}
-        />
-
-        {/* Floating Content wrapper for 3D effect */}
-        <div style={{ transform: "translateZ(30px)" }} className="relative z-10 flex flex-col h-full">
-          <div className="flex items-center justify-between mb-8">
-            <div className={`w-14 h-14 ${service.bgColor} ${service.borderColor} border rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
-              <Icon className={`w-7 h-7 ${service.iconColor}`} />
-            </div>
-            <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center bg-white/5 opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
-              <ArrowUpRight className="w-4 h-4 text-white" />
-            </div>
-          </div>
-
-          <h3 className="text-2xl font-bold text-white mb-6 tracking-tight group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-zinc-400 transition-colors duration-300">
-            {service.title}
-          </h3>
-
-          <ul className="space-y-4 mt-auto">
-            {service.features.map((feature, fIndex) => (
-              <motion.li
-                key={fIndex}
-                initial={{ opacity: 0, x: -10 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.2 + fIndex * 0.05, duration: 0.3 }}
-                className="flex gap-4 group/item items-start"
-              >
-                <CheckCircle2 className={`w-5 h-5 shrink-0 mt-0.5 ${service.iconColor} opacity-50 group-hover/item:opacity-100 group-hover/item:scale-110 transition-all duration-300`} />
-                <div>
-                  <strong className="block text-zinc-200 text-sm mb-0.5 group-hover/item:text-white transition-colors duration-300">
-                    {feature.label}
-                  </strong>
-                  <span className="text-zinc-400 text-sm leading-relaxed block">
-                    {feature.desc}
-                  </span>
-                </div>
-              </motion.li>
-            ))}
-          </ul>
-
-          <div className="mt-8 pt-6 border-t border-white/5 flex items-center justify-between group-hover:border-white/10 transition-colors duration-300">
-            <span className="text-xs font-mono text-zinc-500 uppercase tracking-widest group-hover:text-zinc-400 transition-colors">View Details</span>
-            <span className="text-xl font-bold text-white tracking-tight">{service.price}</span>
-          </div>
-        </div>
-      </motion.a>
-    </Link>
-  );
-}
 
 export function Services({ hideHeading = false }: { hideHeading?: boolean }) {
   return (
-    <section id="services" className={`relative overflow-hidden bg-transparent ${hideHeading ? 'py-12' : 'py-32 bg-black'}`}>
-      {/* Decorative Background Elements */}
+    <section
+      id="services"
+      className={`relative overflow-hidden bg-transparent ${
+        hideHeading ? "py-10" : "py-24 md:py-32 bg-black"
+      }`}
+    >
       {!hideHeading && (
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1000px] h-[500px] opacity-20 pointer-events-none">
-          <div className="absolute inset-0 bg-gradient-to-r from-blue-500/30 via-indigo-500/30 to-emerald-500/30 blur-[100px] rounded-full mix-blend-screen" />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary-500/30 via-accent-500/30 to-emerald-500/30 blur-[100px] rounded-full mix-blend-screen" />
         </div>
       )}
 
       <div className="max-w-7xl w-full mx-auto px-6 md:px-12 relative z-10">
         {!hideHeading && (
-          <div className="text-center max-w-3xl mx-auto mb-24">
+          <div className="text-center max-w-3xl mx-auto mb-16">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 mb-8"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 mb-6"
             >
-              <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-              <span className="text-sm font-medium text-zinc-300 tracking-wide uppercase">Core Architecture</span>
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="text-xs font-mono text-zinc-300 tracking-widest uppercase">
+                3-Step System + 1 Optional Add-On
+              </span>
             </motion.div>
 
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="text-4xl md:text-6xl font-bold mb-8 tracking-tight"
+              className="text-4xl md:text-6xl font-bold mb-6 tracking-tight text-white"
             >
-              The <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 via-accent-400 to-emerald-400">3-Pillar Framework</span>
+              Built Around{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 via-accent-400 to-emerald-400">
+                Getting You Applied
+              </span>
             </motion.h2>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="text-xl text-zinc-400 leading-relaxed"
+              className="text-lg md:text-xl text-zinc-400 leading-relaxed font-light"
             >
-              Three precision-engineered deliverables. One unstoppable job seeker.
+              Your biggest bottleneck isn&apos;t writing a resume—it&apos;s spending 3 hours every day filling Workday and Greenhouse forms.
             </motion.p>
           </div>
         )}
 
-        {/* Use perspective to enable 3D transform children */}
-        <div className="grid lg:grid-cols-3 gap-8" style={{ perspective: "2000px" }}>
-          {services.map((service, index) => (
-            <ServiceCard key={index} service={service} />
-          ))}
+        {/* Service 1: Hero Flagship Card — Done-For-You Tailored Job Applying */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-8"
+        >
+          <div className="relative rounded-[2rem] bg-gradient-to-br from-primary-950/50 via-zinc-950 to-zinc-950 border border-primary-500/40 p-8 md:p-12 shadow-[0_0_60px_rgba(99,102,241,0.18)] overflow-hidden">
+            <div className="absolute top-0 right-0 w-72 h-72 bg-emerald-500/10 blur-[100px] rounded-full pointer-events-none" />
+
+            <div className="relative z-10 grid lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-5">
+                <div className="flex flex-wrap items-center gap-3 mb-5">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono uppercase tracking-wider">
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    Main Hero Service · Step 01
+                  </span>
+                </div>
+
+                <div className="w-14 h-14 bg-primary-500/15 border border-primary-500/30 rounded-2xl flex items-center justify-center mb-6">
+                  <Briefcase className="w-7 h-7 text-primary-400" />
+                </div>
+
+                <h3 className="text-3xl md:text-4xl font-bold text-white mb-4 tracking-tight">
+                  Done-For-You Tailored Job Applying
+                </h3>
+                <p className="text-zinc-300 leading-relaxed mb-8 font-light">
+                  Stop burning 15–20 hours a week copying and pasting your work history into Workday, Greenhouse, Lever, and iCIMS. Our team reviews every job description, tailors your resume keywords, and submits manually on your behalf.
+                </p>
+
+                <div className="flex flex-wrap gap-4">
+                  <Link
+                    href="/services/job-applying"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-primary-600 hover:bg-primary-500 text-white font-semibold text-sm transition-all shadow-[0_0_25px_rgba(99,102,241,0.35)]"
+                  >
+                    See Full Applying Workflow
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    href="/pricing"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 font-semibold text-sm transition-all"
+                  >
+                    Sprint Plans from $149
+                  </Link>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 grid sm:grid-cols-1 gap-4">
+                <div className="bg-black/50 border border-white/10 rounded-2xl p-5 flex gap-4 items-start">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                  <div>
+                    <h4 className="text-white font-semibold text-base mb-1">
+                      No Spam Bots — 100% Human-Submitted
+                    </h4>
+                    <p className="text-sm text-zinc-400 leading-relaxed">
+                      Every application is human-reviewed and manually submitted across Workday, Greenhouse, Lever, iCIMS, and LinkedIn—never risky browser auto-apply extensions.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="bg-black/50 border border-white/10 rounded-2xl p-5 flex gap-4 items-start">
+                  <CheckCircle2 className="w-5 h-5 text-primary-400 shrink-0 mt-0.5" />
+                  <div>
+                    <h4 className="text-white font-semibold text-base mb-1">
+                      JD-Based Resume Tailoring
+                    </h4>
+                    <p className="text-sm text-zinc-400 leading-relaxed">
+                      We match each role&apos;s top job description keywords into your resume summary and skills before submitting—no blasting one generic PDF everywhere.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="bg-black/50 border border-white/10 rounded-2xl p-5 flex gap-4 items-start">
+                  <CheckCircle2 className="w-5 h-5 text-accent-400 shrink-0 mt-0.5" />
+                  <div>
+                    <h4 className="text-white font-semibold text-base mb-1">
+                      Live 24/7 Google Sheet Tracker
+                    </h4>
+                    <p className="text-sm text-zinc-400 leading-relaxed">
+                      Full transparency in your shared sheet: Company Name, Job Title, Job Link, Date Applied, and exact Resume Version Used.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Service 2 & Service 3: Supporting Core Pillars */}
+        <div className="grid md:grid-cols-2 gap-8 mb-8">
+          {coreSupportingServices.map((service, index) => {
+            const Icon = service.icon;
+            return (
+              <motion.div
+                key={service.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.1 }}
+              >
+                <Link
+                  href={service.href}
+                  className="group relative rounded-[2rem] bg-zinc-950 p-8 md:p-10 flex flex-col h-full border border-white/10 hover:border-white/25 transition-all duration-300 shadow-xl"
+                >
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className={`w-12 h-12 ${service.bgColor} ${service.borderColor} border rounded-2xl flex items-center justify-center`}
+                      >
+                        <Icon className={`w-6 h-6 ${service.iconColor}`} />
+                      </div>
+                      <span className="text-xs font-mono uppercase tracking-widest text-zinc-400">
+                        {service.step}
+                      </span>
+                    </div>
+                    <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center bg-white/5 group-hover:bg-white/10 transition-colors">
+                      <ArrowUpRight className="w-4 h-4 text-white" />
+                    </div>
+                  </div>
+
+                  <h3 className="text-2xl font-bold text-white mb-2 tracking-tight">
+                    {service.title}
+                  </h3>
+                  <p className="text-sm text-zinc-400 mb-6">{service.subtitle}</p>
+
+                  <ul className="space-y-4 mt-auto">
+                    {service.features.map((feature) => (
+                      <li key={feature.label} className="flex gap-3 items-start">
+                        <CheckCircle2
+                          className={`w-5 h-5 shrink-0 mt-0.5 ${service.iconColor}`}
+                        />
+                        <div>
+                          <strong className="block text-zinc-200 text-sm mb-0.5">
+                            {feature.label}
+                          </strong>
+                          <span className="text-zinc-400 text-sm leading-relaxed block">
+                            {feature.desc}
+                          </span>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-8 pt-5 border-t border-white/10 flex items-center justify-between text-xs font-mono uppercase tracking-widest text-zinc-400 group-hover:text-white transition-colors">
+                    <span>Explore {service.title}</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </Link>
+              </motion.div>
+            );
+          })}
         </div>
+
+        {/* Optional Add-On Card: Portfolio / Case-Study Site (+$99) */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          <div className="rounded-2xl bg-zinc-950/90 border border-white/10 hover:border-emerald-500/35 p-6 md:p-8 transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center shrink-0">
+                <Layers className="w-6 h-6 text-emerald-400" />
+              </div>
+              <div>
+                <div className="flex flex-wrap items-center gap-2.5 mb-2">
+                  <span className="text-[11px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                    Optional Add-On · +$99
+                  </span>
+                  <h3 className="text-xl font-bold text-white">
+                    Portfolio / Case-Study Site
+                  </h3>
+                </div>
+                <p className="text-sm text-zinc-400 max-w-3xl leading-relaxed">
+                  <strong className="text-zinc-200">For Tech students:</strong> Deployed Next.js developer portfolio.{" "}
+                  <strong className="text-zinc-200">For Non-Tech students:</strong> Clean Business & Analytics Case-Study showcase (Notion or web page highlighting your Excel, SQL, Tableau, or Finance projects).
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link
+                href="/services/portfolio"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-semibold text-white transition-all"
+              >
+                View Add-On Details
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+              <a
+                href={CAL_BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 border border-emerald-500/40 text-sm font-semibold text-emerald-300 hover:text-white transition-all"
+              >
+                Book 15-Min Call
+              </a>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
