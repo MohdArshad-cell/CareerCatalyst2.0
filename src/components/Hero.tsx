@@ -15,26 +15,26 @@ import { CAL_BOOKING_URL } from "@/config/site";
 
 const heroTrackerRows = [
   {
-    company: "Northstar Logistics",
-    role: "Supply Chain Analyst",
+    company: "GridCore Energy",
+    role: "Electrical Engineer",
     portal: "Workday",
     status: "Applied",
   },
   {
-    company: "Summit Health Partners",
-    role: "Business Analyst",
+    company: "Summit Civil & Build",
+    role: "Construction Engineer",
     portal: "Greenhouse",
     status: "Applied",
   },
   {
-    company: "Meridian Capital",
-    role: "Financial Analyst",
+    company: "Apex Manufacturing",
+    role: "Mechanical Engineer",
     portal: "Lever",
     status: "Screen Invite",
   },
   {
-    company: "ClearView Retail",
-    role: "Data Analyst",
+    company: "CloudScale Systems",
+    role: "CS / IT Systems Analyst",
     portal: "iCIMS",
     status: "Applied",
   },
@@ -67,9 +67,25 @@ export function Hero() {
             </span>
           </h1>
 
-          <p className="text-base md:text-lg text-zinc-400 mb-8 max-w-lg leading-relaxed font-light">
+          <p className="text-base md:text-lg text-zinc-400 mb-6 max-w-lg leading-relaxed font-light">
             Role-specific ATS resumes (PDF + .docx), LinkedIn SEO, and human-submitted US job applications—tracked live every day.
           </p>
+
+          <div className="flex flex-wrap items-center gap-2 mb-7">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mr-1">
+              Tracks:
+            </span>
+            {["Electrical", "Construction", "Mechanical", "CS / IT", "Business & Data"].map(
+              (track) => (
+                <span
+                  key={track}
+                  className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-primary-500/10 text-primary-300 border border-primary-500/25"
+                >
+                  {track}
+                </span>
+              )
+            )}
+          </div>
 
           <div className="flex flex-col sm:flex-row gap-3.5 mb-8 w-full sm:w-auto">
             <MagneticButton
