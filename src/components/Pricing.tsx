@@ -61,7 +61,7 @@ const sprintTiers = [
     rows: [
       { label: "ATS Resumes", value: "3 Role-Specific Resumes (PDF + .docx)" },
       { label: "LinkedIn Revamp", value: "Complete Profile + Recruiter Outreach Scripts" },
-      { label: "Tailored Applications", value: "350–400 JD-Tailored Applications" },
+      { label: "Tailored Applications", value: "400 JD-Tailored Applications" },
       { label: "Tracking", value: "Priority Daily Tracker + Bi-weekly 15-min Call" },
       { label: "Timeline", value: "~5–6 Weeks (~70 apps/week)" },
     ],

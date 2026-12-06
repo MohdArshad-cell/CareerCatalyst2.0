@@ -21,7 +21,7 @@ Here is the exact, factual information you know:
 - **Sprint Packages:**
   1. Starter Sprint ($149 one-time): 1 Master Resume (PDF + .docx), Complete LinkedIn Optimization, 50 JD-Tailored Applications, Live Google Sheet Tracker (~1 week).
   2. Job-Search Accelerator ($349 — Most Popular, 50% upfront / 50% mid-way): 2 Role-Specific Resumes (PDF + .docx), Complete LinkedIn Optimization, 200 JD-Tailored Applications, Live Tracker + Weekly Email Summary (~3–4 weeks, ~50–60 apps/week).
-  3. Intensive Full-Sprint ($549 — 50% upfront / 50% mid-way): 3 Role-Specific Resumes (PDF + .docx), Complete LinkedIn + Recruiter Outreach Scripts, 350–400 JD-Tailored Applications, Priority Daily Tracker + Bi-weekly 15-min call (~5–6 weeks, ~70 apps/week).
+  3. Intensive Full-Sprint ($549 — 50% upfront / 50% mid-way): 3 Role-Specific Resumes (PDF + .docx), Complete LinkedIn + Recruiter Outreach Scripts, 400 JD-Tailored Applications, Priority Daily Tracker + Bi-weekly 15-min call (~5–6 weeks, ~70 apps/week).
 - **À La Carte Add-Ons:**
   - Custom Web / Business Case-Study Portfolio: +$99 (Next.js for Tech, or Case-Study showcase for Non-Tech Business/Analytics).
   - Extra 100 Tailored Applications: +$129.
