@@ -44,10 +44,10 @@ export function Hero() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden pt-36 sm:pt-40 lg:pt-44 pb-16 lg:pb-24 flex flex-col items-center justify-center">
+    <section className="relative overflow-hidden pt-28 sm:pt-36 lg:pt-44 pb-12 lg:pb-24 flex flex-col items-center justify-center">
       <div className="absolute top-0 w-full max-w-3xl h-[460px] bg-primary-600/15 blur-[130px] rounded-full pointer-events-none -translate-y-1/2 left-1/2 -translate-x-1/2" />
 
-      <div className="max-w-7xl w-full mx-auto px-6 md:px-12 relative z-10 grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-12 relative z-10 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
         {/* Left Column: Balanced Typography & Clear Spacing Below Navbar */}
         <motion.div
           initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 16 }}
@@ -170,13 +170,16 @@ export function Hero() {
               </div>
             </div>
 
-            {/* Clean 4-Row Tracker Table (Zero Horizontal Scroll) */}
+            {/* Clean 4-Row Tracker Table (Mobile Stacked + Desktop Columns) */}
             <div className="overflow-hidden">
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="bg-black/60 border-b border-white/10 text-[10px] font-mono uppercase tracking-wider text-zinc-400">
-                    <th className="py-2.5 px-4 font-medium">Company</th>
-                    <th className="py-2.5 px-3 font-medium">Role</th>
+                    <th className="py-2.5 px-4 font-medium">
+                      <span className="sm:hidden">Company &amp; Role</span>
+                      <span className="hidden sm:inline">Company</span>
+                    </th>
+                    <th className="py-2.5 px-3 font-medium hidden sm:table-cell">Role</th>
                     <th className="py-2.5 px-3 font-medium hidden sm:table-cell">Portal</th>
                     <th className="py-2.5 px-4 font-medium text-right">Status</th>
                   </tr>
@@ -184,10 +187,13 @@ export function Hero() {
                 <tbody className="divide-y divide-white/5 text-xs">
                   {heroTrackerRows.map((row) => (
                     <tr key={row.company} className="hover:bg-white/[0.02] transition-colors">
-                      <td className="py-3 px-4 text-zinc-200 font-medium truncate max-w-[140px]">
-                        {row.company}
+                      <td className="py-3 px-4 text-zinc-200 font-medium">
+                        <div>{row.company}</div>
+                        <div className="sm:hidden text-[11px] font-normal text-zinc-400 mt-0.5">
+                          {row.role} · {row.portal}
+                        </div>
                       </td>
-                      <td className="py-3 px-3 text-zinc-300 truncate max-w-[145px]">
+                      <td className="py-3 px-3 text-zinc-300 hidden sm:table-cell">
                         {row.role}
                       </td>
                       <td className="py-3 px-3 hidden sm:table-cell whitespace-nowrap">
@@ -195,13 +201,12 @@ export function Hero() {
                           {row.portal}
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-right whitespace-nowrap">
+                      <td className="py-3 px-4 text-right whitespace-nowrap align-top sm:align-middle">
                         <span
-                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold border ${
-                            row.status === "Screen Invite"
+                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold border ${row.status === "Screen Invite"
                               ? "bg-primary-500/15 text-primary-300 border-primary-500/30"
                               : "bg-emerald-500/15 text-emerald-400 border-emerald-500/30"
-                          }`}
+                            }`}
                         >
                           <CheckCircle2 className="w-3 h-3" />
                           {row.status}
@@ -214,18 +219,18 @@ export function Hero() {
             </div>
 
             {/* Bottom Summary Strip */}
-            <div className="px-5 py-3.5 bg-zinc-900/60 border-t border-white/10 grid grid-cols-3 gap-2 text-center">
+            <div className="px-3 sm:px-5 py-3.5 bg-zinc-900/60 border-t border-white/10 grid grid-cols-3 gap-2 text-center">
               <div>
-                <div className="text-xs font-bold text-white">50–70 / wk</div>
-                <div className="text-[10px] font-mono text-zinc-500 uppercase">Tailored Apps</div>
+                <div className="text-[11px] sm:text-xs font-bold text-white">50–70 / wk</div>
+                <div className="text-[9px] sm:text-[10px] font-mono text-zinc-500 uppercase">Tailored Apps</div>
               </div>
-              <div className="border-x border-white/10">
-                <div className="text-xs font-bold text-white">PDF + .docx</div>
-                <div className="text-[10px] font-mono text-zinc-500 uppercase">Role Resumes</div>
+              <div className="border-x border-white/10 px-1">
+                <div className="text-[11px] sm:text-xs font-bold text-white">PDF + .docx</div>
+                <div className="text-[9px] sm:text-[10px] font-mono text-zinc-500 uppercase">Role Resumes</div>
               </div>
               <div>
-                <div className="text-xs font-bold text-emerald-400">15–20 hrs</div>
-                <div className="text-[10px] font-mono text-zinc-500 uppercase">Saved Weekly</div>
+                <div className="text-[11px] sm:text-xs font-bold text-emerald-400">15–20 hrs</div>
+                <div className="text-[9px] sm:text-[10px] font-mono text-zinc-500 uppercase">Saved Weekly</div>
               </div>
             </div>
           </div>

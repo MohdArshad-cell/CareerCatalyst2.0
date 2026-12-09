@@ -1,7 +1,13 @@
 "use client";
 
-import React, { useRef } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 
 interface TiltCardProps {
   children: React.ReactNode;
@@ -10,6 +16,16 @@ interface TiltCardProps {
 
 export function TiltCard({ children, className = "" }: TiltCardProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const [enableTilt, setEnableTilt] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1024px)");
+    const update = () => setEnableTilt(media.matches && !shouldReduceMotion);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, [shouldReduceMotion]);
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -21,27 +37,22 @@ export function TiltCard({ children, className = "" }: TiltCardProps) {
   const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-10deg", "10deg"]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-    if (!ref.current) return;
-    
+    if (!enableTilt || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
-    
-    const width = rect.width;
-    const height = rect.height;
-    
     const mouseX = e.clientX - rect.left;
     const mouseY = e.clientY - rect.top;
-    
-    const xPct = mouseX / width - 0.5;
-    const yPct = mouseY / height - 0.5;
-    
-    x.set(xPct);
-    y.set(yPct);
+    x.set(mouseX / rect.width - 0.5);
+    y.set(mouseY / rect.height - 0.5);
   };
 
   const handleMouseLeave = () => {
     x.set(0);
     y.set(0);
   };
+
+  if (!enableTilt) {
+    return <div className={className}>{children}</div>;
+  }
 
   return (
     <motion.div
@@ -55,7 +66,6 @@ export function TiltCard({ children, className = "" }: TiltCardProps) {
       }}
       className={className}
     >
-      {/* Invisible wrapper to keep the transform isolated from children scale effects */}
       <div style={{ transform: "translateZ(30px)" }} className="h-full">
         {children}
       </div>

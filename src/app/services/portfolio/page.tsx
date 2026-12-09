@@ -20,10 +20,10 @@ export default function PortfolioServicePage() {
   const [track, setTrack] = useState<"business" | "tech">("business");
 
   return (
-    <main className="min-h-screen bg-background relative z-10 overflow-x-hidden pt-24 md:pt-32">
+    <main className="min-h-screen bg-background relative z-10 overflow-x-hidden pt-28 md:pt-32">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1200px] h-[600px] bg-emerald-900/10 blur-[150px] rounded-full pointer-events-none z-0" />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-12 mb-24">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 md:px-12 mb-20">
         <Link
           href="/services"
           className="inline-flex items-center gap-2 text-zinc-400 hover:text-white transition-colors mb-12 mt-4 font-medium group"
@@ -58,20 +58,20 @@ export default function PortfolioServicePage() {
         {/* Track Toggle: Non-Tech Business/Analytics vs Tech Next.js */}
         <div className="mb-20">
           <div className="flex justify-center mb-8">
-            <div className="bg-zinc-900/70 p-1.5 rounded-full border border-white/10 inline-flex">
+            <div className="bg-zinc-900/70 p-1.5 rounded-2xl sm:rounded-full border border-white/10 flex flex-col sm:flex-row w-full sm:w-auto max-w-md sm:max-w-none gap-1 sm:gap-0">
               <button
                 onClick={() => setTrack("business")}
-                className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all ${
+                className={`px-4 sm:px-6 py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold transition-all text-center ${
                   track === "business"
                     ? "bg-emerald-600 text-white shadow-[0_0_15px_rgba(16,185,129,0.4)]"
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
-                Non-Tech / Business & Analytics
+                Non-Tech / Business &amp; Analytics
               </button>
               <button
                 onClick={() => setTrack("tech")}
-                className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all ${
+                className={`px-4 sm:px-6 py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold transition-all text-center ${
                   track === "tech"
                     ? "bg-primary-600 text-white shadow-[0_0_15px_rgba(99,102,241,0.4)]"
                     : "text-zinc-400 hover:text-white"
@@ -82,7 +82,7 @@ export default function PortfolioServicePage() {
             </div>
           </div>
 
-          <div className="bg-zinc-950/90 border border-white/10 rounded-3xl p-8 md:p-10 shadow-2xl">
+          <div className="bg-zinc-950/90 border border-white/10 rounded-3xl p-5 sm:p-8 md:p-10 shadow-2xl">
             {track === "business" ? (
               <div className="grid md:grid-cols-12 gap-8 items-center">
                 <div className="md:col-span-6 space-y-4">
@@ -110,8 +110,8 @@ export default function PortfolioServicePage() {
                   </ul>
                 </div>
 
-                <div className="md:col-span-6 bg-black/70 border border-white/10 rounded-2xl p-6 space-y-4">
-                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <div className="md:col-span-6 bg-black/70 border border-white/10 rounded-2xl p-4 sm:p-6 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
                     <div className="flex items-center gap-2 text-xs font-mono text-zinc-300">
                       <FileSpreadsheet className="w-4 h-4 text-emerald-400" />
                       Case Study Preview
@@ -128,7 +128,7 @@ export default function PortfolioServicePage() {
                       Analyzed 18 months of SKU-level demand across 3 distribution centers; proposed dynamic reorder points projected to reduce holding costs by 16%.
                     </p>
                   </div>
-                  <div className="grid grid-cols-3 gap-2 pt-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
                     {[
                       { k: "Tooling", v: "SQL + Excel" },
                       { k: "Visual", v: "Tableau KPI" },
@@ -174,8 +174,8 @@ export default function PortfolioServicePage() {
                   </ul>
                 </div>
 
-                <div className="md:col-span-6 bg-black/70 border border-white/10 rounded-2xl p-6 space-y-4">
-                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <div className="md:col-span-6 bg-black/70 border border-white/10 rounded-2xl p-4 sm:p-6 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
                     <span className="text-xs font-mono text-primary-300">
                       portfolio.yourdomain.com
                     </span>
@@ -208,7 +208,7 @@ export default function PortfolioServicePage() {
         </div>
 
         {/* CTA */}
-        <div className="text-center bg-zinc-900/50 border border-white/10 rounded-3xl p-10 md:p-12">
+        <div className="text-center bg-zinc-900/50 border border-white/10 rounded-3xl p-6 sm:p-10 md:p-12">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono uppercase mb-4">
             Optional Add-On · +$99
           </div>

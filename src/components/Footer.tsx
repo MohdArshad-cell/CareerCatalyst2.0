@@ -19,13 +19,13 @@ export function Footer() {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[1px] bg-gradient-to-r from-transparent via-primary-500/50 to-transparent" />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-32 bg-primary-600/10 blur-[100px] pointer-events-none" />
 
-      <div className="w-full mx-auto px-6 md:px-12 max-w-6xl relative z-10">
+      <div className="w-full mx-auto px-4 sm:px-6 md:px-12 max-w-6xl relative z-10">
         {/* Pre-Footer CTA */}
         <motion.div
           initial={{ opacity: 0, scale: 0.97 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="bg-gradient-to-br from-primary-900/35 to-zinc-950 border border-primary-500/30 rounded-[2.5rem] p-8 md:p-12 text-center max-w-5xl mx-auto mb-14 relative overflow-hidden shadow-2xl"
+          className="bg-gradient-to-br from-primary-900/35 to-zinc-950 border border-primary-500/30 rounded-3xl md:rounded-[2.5rem] p-6 sm:p-8 md:p-12 text-center max-w-5xl mx-auto mb-14 relative overflow-hidden shadow-2xl"
         >
           <div className="relative z-10">
             <h2 className="text-3xl md:text-5xl font-bold text-white mb-5 tracking-tight">
@@ -62,7 +62,7 @@ export function Footer() {
               href={CAL_BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-4 text-zinc-300 hover:text-white transition-colors group bg-white/5 border border-white/10 hover:border-primary-500/40 p-5 rounded-2xl"
+              className="flex items-center gap-4 text-zinc-300 hover:text-white transition-colors group bg-white/5 border border-white/10 hover:border-primary-500/40 p-4 sm:p-5 rounded-2xl"
             >
               <div className="w-11 h-11 bg-primary-500/15 border border-primary-500/30 rounded-xl flex shrink-0 items-center justify-center">
                 <Calendar className="w-5 h-5 text-primary-400" />
@@ -75,7 +75,7 @@ export function Footer() {
 
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="flex items-center gap-4 text-zinc-300 hover:text-white transition-colors group bg-white/5 border border-white/10 hover:border-white/25 p-5 rounded-2xl"
+              className="flex items-center gap-4 text-zinc-300 hover:text-white transition-colors group bg-white/5 border border-white/10 hover:border-white/25 p-4 sm:p-5 rounded-2xl"
             >
               <div className="w-11 h-11 bg-white/5 border border-white/10 rounded-xl flex shrink-0 items-center justify-center">
                 <Mail className="w-5 h-5 text-accent-400" />

@@ -36,7 +36,7 @@ export function ATSScanner() {
 
   return (
     <section className="py-16 md:py-24 relative overflow-hidden bg-zinc-950 border-y border-white/5">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight">
             The Invisible Enemy: <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-orange-500">The ATS</span>
@@ -73,7 +73,7 @@ export function ATSScanner() {
               <div className="text-xs font-mono text-zinc-400">Multi-Column / Canva Resume</div>
               <AlertTriangle className="w-4 h-4 text-red-500" />
             </div>
-            <div className="p-6 font-mono text-sm leading-loose h-72 overflow-y-auto">
+            <div className="p-4 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed sm:leading-loose h-64 sm:h-72 overflow-y-auto">
               {standardLogs.slice(0, standardIndex).map((log, i) => (
                 <motion.div 
                   initial={{ opacity: 0, x: -10 }} 
@@ -111,7 +111,7 @@ export function ATSScanner() {
               <div className="text-xs font-mono text-emerald-400">Single-Column ATS (PDF + .docx)</div>
               <CheckCircle2 className="w-4 h-4 text-emerald-500" />
             </div>
-            <div className="p-6 font-mono text-sm leading-loose h-72 overflow-y-auto relative z-10">
+            <div className="p-4 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed sm:leading-loose h-64 sm:h-72 overflow-y-auto relative z-10">
               {optimizedLogs.slice(0, optimizedIndex).map((log, i) => (
                 <motion.div 
                   initial={{ opacity: 0, x: -10 }} 

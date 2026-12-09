@@ -58,10 +58,10 @@ const portals = [
 
 export default function JobApplyingServicePage() {
   return (
-    <main className="min-h-screen bg-background relative z-10 overflow-x-hidden pt-24 md:pt-32">
+    <main className="min-h-screen bg-background relative z-10 overflow-x-hidden pt-28 md:pt-32">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1200px] h-[600px] bg-primary-900/15 blur-[150px] rounded-full pointer-events-none z-0" />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-12 mb-24">
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 md:px-12 mb-20">
         <Link
           href="/services"
           className="inline-flex items-center gap-2 text-zinc-400 hover:text-white transition-colors mb-10 mt-4 font-medium group"
@@ -136,7 +136,7 @@ export default function JobApplyingServicePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.08 }}
-                  className="bg-zinc-950/90 border border-white/10 rounded-3xl p-8 flex flex-col justify-between"
+                  className="bg-zinc-950/90 border border-white/10 rounded-3xl p-6 sm:p-8 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-6">
@@ -158,7 +158,7 @@ export default function JobApplyingServicePage() {
 
         {/* Supported Portals + No-Bots Guarantee */}
         <div className="grid lg:grid-cols-12 gap-8 mb-24 items-stretch">
-          <div className="lg:col-span-7 bg-zinc-950/80 border border-white/10 rounded-3xl p-8">
+          <div className="lg:col-span-7 bg-zinc-950/80 border border-white/10 rounded-3xl p-6 sm:p-8">
             <h3 className="text-2xl font-bold text-white mb-3">
               Portals We Handle Manually
             </h3>
@@ -169,19 +169,19 @@ export default function JobApplyingServicePage() {
               {portals.map((portal) => (
                 <div
                   key={portal.name}
-                  className="flex items-center justify-between gap-4 bg-black/50 border border-white/5 rounded-xl px-4 py-3"
+                  className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 bg-black/50 border border-white/5 rounded-xl px-4 py-3"
                 >
                   <div className="flex items-center gap-3">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span className="text-sm font-semibold text-white">{portal.name}</span>
                   </div>
-                  <span className="text-xs text-zinc-400 text-right">{portal.detail}</span>
+                  <span className="text-xs text-zinc-400 pl-7 sm:pl-0 sm:text-right">{portal.detail}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-gradient-to-br from-emerald-950/30 to-zinc-950 border border-emerald-500/30 rounded-3xl p-8 flex flex-col justify-between">
+          <div className="lg:col-span-5 bg-gradient-to-br from-emerald-950/30 to-zinc-950 border border-emerald-500/30 rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
             <div>
               <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-400 mb-4">
                 <ShieldCheck className="w-4 h-4" />
@@ -218,7 +218,7 @@ export default function JobApplyingServicePage() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="text-center bg-zinc-900/50 border border-white/10 rounded-3xl p-10 md:p-12">
+        <div className="text-center bg-zinc-900/50 border border-white/10 rounded-3xl p-6 sm:p-10 md:p-12">
           <h2 className="text-3xl font-bold text-white mb-4">
             Ready to Stop Filling Workday Forms?
           </h2>

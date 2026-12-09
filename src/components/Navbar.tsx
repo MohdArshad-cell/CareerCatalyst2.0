@@ -33,12 +33,12 @@ export function Navbar() {
         className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-500 via-accent-500 to-emerald-500 origin-left z-[100]"
         style={{ scaleX: scrollYProgress }}
       />
-      <div className="fixed top-4 left-0 w-full z-50 flex justify-center px-4">
+      <div className="fixed top-3 sm:top-4 left-0 w-full z-50 flex justify-center px-3 sm:px-4">
         <header
           className={`transition-all duration-500 rounded-2xl border ${
             isScrolled
-              ? "bg-black/75 backdrop-blur-xl border-white/10 shadow-[0_0_30px_rgba(99,102,241,0.15)] py-3 px-6 w-full max-w-5xl"
-              : "bg-black/30 backdrop-blur-md border-white/5 py-4 px-6 w-full max-w-6xl"
+              ? "bg-black/75 backdrop-blur-xl border-white/10 shadow-[0_0_30px_rgba(99,102,241,0.15)] py-3 px-4 sm:px-6 w-full max-w-5xl"
+              : "bg-black/30 backdrop-blur-md border-white/5 py-3.5 sm:py-4 px-4 sm:px-6 w-full max-w-6xl"
           }`}
         >
           <div className="flex items-center justify-between">
@@ -95,7 +95,7 @@ export function Navbar() {
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: "auto" }}
                 exit={{ opacity: 0, height: 0 }}
-                className="lg:hidden mt-4 overflow-hidden border-t border-white/10 bg-black/80 backdrop-blur-xl rounded-b-2xl mx-[-1.5rem] px-6"
+                className="lg:hidden mt-3 overflow-y-auto max-h-[calc(100dvh-5.5rem)] border-t border-white/10 bg-black/85 backdrop-blur-xl rounded-xl px-2"
               >
                 <div className="flex flex-col gap-2 py-4">
                   {navLinks.map((link) => (

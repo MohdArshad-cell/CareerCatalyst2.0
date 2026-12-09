@@ -87,7 +87,7 @@ export default function FloatingChatPanel({ onClose }: { onClose: () => void }) 
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 20, scale: 0.92 }}
       transition={{ type: "spring", stiffness: 320, damping: 26 }}
-      className="mb-4 w-[350px] max-w-[calc(100vw-48px)] bg-zinc-950 border border-white/10 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col"
+      className="mb-3 w-[calc(100vw-2rem)] sm:w-[360px] max-h-[calc(100dvh-6rem)] bg-zinc-950 border border-white/10 rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col"
     >
       {/* Header */}
       <div className="bg-zinc-900 border-b border-white/10 p-4 flex justify-between items-center">
@@ -113,7 +113,7 @@ export default function FloatingChatPanel({ onClose }: { onClose: () => void }) 
       </div>
 
       {/* Chat Area */}
-      <div className="flex-1 p-4 overflow-y-auto min-h-[300px] max-h-[400px] bg-zinc-950/50 flex flex-col gap-4">
+      <div className="flex-1 p-3.5 sm:p-4 overflow-y-auto min-h-[220px] max-h-[min(60dvh,400px)] bg-zinc-950/50 flex flex-col gap-3.5">
         {messages.map((msg: Message) => {
           const cleanText = msg.content
             .replace("[SHOW_BOOKING_LINK]", "")

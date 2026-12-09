@@ -32,10 +32,10 @@ export default function ResumeServicePage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-background relative z-10 overflow-x-hidden pt-24 md:pt-32">
+    <main className="min-h-screen bg-background relative z-10 overflow-x-hidden pt-28 md:pt-32">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1200px] h-[600px] bg-blue-900/10 blur-[150px] rounded-full pointer-events-none z-0" />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-12 mb-24">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 md:px-12 mb-20">
         <Link
           href="/services"
           className="inline-flex items-center gap-2 text-zinc-400 hover:text-white transition-colors mb-12 mt-4 font-medium group"
@@ -87,7 +87,7 @@ export default function ResumeServicePage() {
             ].map((tpl) => (
               <div
                 key={tpl.name}
-                className="bg-zinc-950 border border-white/10 rounded-2xl p-6 hover:border-blue-500/50 transition-colors group flex flex-col justify-between"
+                className="bg-zinc-950 border border-white/10 rounded-2xl p-4 sm:p-6 hover:border-blue-500/50 transition-colors group flex flex-col justify-between"
               >
                 <div
                   onClick={() => setLightboxImage(tpl.src)}
@@ -117,7 +117,7 @@ export default function ResumeServicePage() {
             </p>
           </div>
 
-          <div className="bg-black/40 border border-white/10 rounded-3xl p-8 md:p-10">
+          <div className="bg-black/40 border border-white/10 rounded-3xl p-5 sm:p-8 md:p-10">
             <div className="flex items-center gap-4 mb-6">
               <div className="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center">
                 <Target className="w-6 h-6 text-blue-400" />
@@ -151,7 +151,7 @@ export default function ResumeServicePage() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-black/40 border border-white/10 rounded-3xl p-8">
+            <div className="bg-black/40 border border-white/10 rounded-3xl p-6 sm:p-8">
               <div className="flex items-center gap-3 mb-4">
                 <Crosshair className="w-6 h-6 text-indigo-400" />
                 <h3 className="text-xl font-bold text-white">Multi-Role Master Resumes</h3>
@@ -161,7 +161,7 @@ export default function ResumeServicePage() {
               </p>
             </div>
 
-            <div className="bg-black/40 border border-white/10 rounded-3xl p-8">
+            <div className="bg-black/40 border border-white/10 rounded-3xl p-6 sm:p-8">
               <div className="flex items-center gap-3 mb-4">
                 <FileCheck2 className="w-6 h-6 text-emerald-400" />
                 <h3 className="text-xl font-bold text-white">PDF + Editable Word (.docx)</h3>
@@ -174,7 +174,7 @@ export default function ResumeServicePage() {
         </div>
 
         {/* Deliverables Box */}
-        <div className="bg-blue-500/10 border border-blue-500/25 rounded-3xl p-8 md:p-10 mb-24 grid md:grid-cols-2 gap-8 items-center">
+        <div className="bg-blue-500/10 border border-blue-500/25 rounded-3xl p-6 sm:p-8 md:p-10 mb-20 grid md:grid-cols-2 gap-8 items-center">
           <div>
             <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-blue-300 mb-3">
               <FileText className="w-4 h-4" />
@@ -206,8 +206,8 @@ export default function ResumeServicePage() {
       <ResumeSlider />
       <ATSScanner />
 
-      <div className="max-w-5xl mx-auto px-6 md:px-12 my-24">
-        <div className="text-center bg-zinc-900/50 border border-white/10 rounded-3xl p-10 md:p-12">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 md:px-12 my-16 md:my-24">
+        <div className="text-center bg-zinc-900/50 border border-white/10 rounded-3xl p-6 sm:p-10 md:p-12">
           <h2 className="text-3xl font-bold text-white mb-4">
             Want Us to Audit Your Current Resume?
           </h2>
@@ -247,7 +247,7 @@ export default function ResumeServicePage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 z-[99999] bg-black/95 backdrop-blur-md flex items-center justify-center p-4 md:p-6"
+                className="fixed inset-0 z-[99999] bg-black/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 md:p-6"
                 onClick={() => setLightboxImage(null)}
               >
                 <motion.div

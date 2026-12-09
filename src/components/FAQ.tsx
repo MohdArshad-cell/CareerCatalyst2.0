@@ -94,11 +94,11 @@ export function FAQ() {
   return (
     <section
       id="faq"
-      className="py-24 relative overflow-hidden flex flex-col items-center"
+      className="py-16 md:py-24 relative overflow-hidden flex flex-col items-center"
     >
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1000px] h-[500px] bg-primary-900/10 blur-[120px] rounded-full pointer-events-none z-0" />
 
-      <div className="w-full mx-auto px-6 md:px-12 max-w-5xl relative z-10">
+      <div className="w-full mx-auto px-4 sm:px-6 md:px-12 max-w-5xl relative z-10">
         <div className="text-center mb-14 flex flex-col items-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -135,23 +135,23 @@ export function FAQ() {
             transition={{ delay: 0.15 }}
             className="relative w-full max-w-2xl"
           >
-            <div className="absolute inset-y-0 left-0 pl-6 flex items-center pointer-events-none">
+            <div className="absolute inset-y-0 left-0 pl-4 sm:pl-6 flex items-center pointer-events-none">
               <Search className="h-5 w-5 text-zinc-500" />
             </div>
             <input
               type="text"
-              placeholder="Search questions (e.g., bots, tracker, PayPal, docx)..."
+              placeholder="Search questions (bots, tracker, docx)..."
               value={searchQuery}
               onChange={(e) => {
                 setSearchQuery(e.target.value);
                 setOpenIndex(null);
               }}
-              className="block w-full pl-14 pr-6 py-4 bg-zinc-900/50 border border-white/10 rounded-2xl text-base text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500/50 transition-all"
+              className="block w-full pl-11 pr-4 py-3.5 sm:pl-14 sm:pr-6 sm:py-4 bg-zinc-900/50 border border-white/10 rounded-2xl text-sm sm:text-base text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500/50 transition-all"
             />
           </motion.div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10 sm:mb-12">
           {categories.map((category) => (
             <button
               key={category}
@@ -159,7 +159,7 @@ export function FAQ() {
                 setActiveCategory(category);
                 setOpenIndex(null);
               }}
-              className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+              className={`px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
                 activeCategory === category
                   ? "bg-primary-600 text-white shadow-[0_0_20px_rgba(99,102,241,0.35)]"
                   : "bg-white/5 text-zinc-400 border border-white/10 hover:bg-white/10 hover:text-zinc-200"
@@ -190,11 +190,11 @@ export function FAQ() {
                     }`}
                   >
                     <button
-                      className="w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none"
+                      className="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between text-left focus:outline-none"
                       onClick={() => setOpenIndex(isOpen ? null : globalIndex)}
                     >
                       <span
-                        className={`font-bold text-base md:text-lg transition-colors pr-6 ${
+                        className={`font-bold text-base md:text-lg transition-colors pr-4 sm:pr-6 ${
                           isOpen ? "text-primary-300" : "text-white"
                         }`}
                       >
@@ -214,8 +214,8 @@ export function FAQ() {
                     </button>
 
                     <div
-                      className={`px-6 overflow-hidden transition-all duration-300 ease-in-out ${
-                        isOpen ? "max-h-96 pb-6 opacity-100" : "max-h-0 opacity-0"
+                      className={`px-4 sm:px-6 overflow-hidden transition-all duration-300 ease-in-out ${
+                        isOpen ? "max-h-[700px] pb-5 sm:pb-6 opacity-100" : "max-h-0 opacity-0"
                       }`}
                     >
                       <p className="text-zinc-300 text-sm md:text-base leading-relaxed border-t border-white/10 pt-5 font-light">
@@ -234,7 +234,7 @@ export function FAQ() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-20 relative p-8 md:p-12 rounded-3xl bg-gradient-to-br from-zinc-900 to-black border border-white/10 text-center overflow-hidden">
+        <div className="mt-16 md:mt-20 relative p-6 sm:p-8 md:p-12 rounded-3xl bg-gradient-to-br from-zinc-900 to-black border border-white/10 text-center overflow-hidden">
           <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
             Still have a question about your target roles?
           </h3>

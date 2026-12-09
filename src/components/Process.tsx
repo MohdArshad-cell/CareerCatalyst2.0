@@ -35,7 +35,7 @@ export function Process() {
     >
       <div className="absolute top-[62%] left-0 w-full h-px bg-gradient-to-r from-transparent via-primary-500/40 to-transparent hidden lg:block -translate-y-1/2" />
 
-      <div className="max-w-7xl w-full mx-auto px-6 md:px-12 relative z-10">
+      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-12 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-10 flex flex-col items-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-zinc-300 text-xs font-mono uppercase tracking-widest mb-5">
             <Workflow className="w-3.5 h-3.5 text-primary-400" />
@@ -63,7 +63,7 @@ export function Process() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-zinc-950/85 backdrop-blur-xl border border-white/10 rounded-3xl p-7 flex flex-col items-start hover:border-primary-500/35 transition-colors shadow-xl"
+                className="bg-zinc-950/85 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-7 flex flex-col items-start hover:border-primary-500/35 transition-colors shadow-xl"
               >
                 <div className="w-full flex items-center justify-between mb-6">
                   <div className="w-12 h-12 bg-primary-500/10 rounded-2xl flex items-center justify-center border border-primary-500/30">

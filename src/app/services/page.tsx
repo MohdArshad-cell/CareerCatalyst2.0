@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 
 export default function ServicesPage() {
   return (
-    <main className="min-h-screen bg-background relative z-10 overflow-x-hidden pt-24 md:pt-32">
+    <main className="min-h-screen bg-background relative z-10 overflow-x-hidden pt-28 md:pt-32">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1200px] h-[600px] bg-primary-900/10 blur-[150px] rounded-full pointer-events-none z-0" />
 
       <div className="relative z-10">

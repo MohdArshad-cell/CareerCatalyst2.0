@@ -60,7 +60,7 @@ export function Proof() {
     >
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f24_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f24_1px,transparent_1px)] bg-[size:16px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
 
-      <div className="max-w-7xl w-full mx-auto px-6 md:px-12 relative z-10 space-y-14 md:space-y-16">
+      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-12 relative z-10 space-y-14 md:space-y-16">
         {/* Section Heading (Short & Scannable) */}
         <div className="text-center max-w-3xl mx-auto flex flex-col items-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-zinc-300 text-xs font-mono uppercase tracking-widest mb-5">
@@ -86,9 +86,9 @@ export function Proof() {
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="lg:col-span-6 grid grid-cols-2 gap-4"
+            className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4"
           >
-            <div className="relative rounded-2xl overflow-hidden border border-red-500/30 bg-zinc-950 aspect-[3/4]">
+            <div className="relative rounded-2xl overflow-hidden border border-red-500/30 bg-zinc-950 aspect-[3/4] max-w-[280px] sm:max-w-none mx-auto w-full">
               <Image
                 src="/bad_resume.webp"
                 alt="Unformatted Generic Resume"
@@ -102,7 +102,7 @@ export function Proof() {
               </div>
             </div>
 
-            <div className="relative rounded-2xl overflow-hidden border border-emerald-500/40 bg-zinc-950 aspect-[3/4] shadow-[0_0_40px_rgba(16,185,129,0.12)]">
+            <div className="relative rounded-2xl overflow-hidden border border-emerald-500/40 bg-zinc-950 aspect-[3/4] max-w-[280px] sm:max-w-none mx-auto w-full shadow-[0_0_40px_rgba(16,185,129,0.12)]">
               <Image
                 src="/good_resume.webp"
                 alt="ATS-Ready Single Column Resume"
@@ -169,7 +169,7 @@ export function Proof() {
                     &quot;{currentExample.after}&quot;
                   </p>
                 </div>
-                <div className="flex flex-wrap gap-1.5 pl-14">
+                <div className="flex flex-wrap gap-1.5 pl-0 sm:pl-14">
                   {currentExample.keywords.map((kw) => (
                     <span
                       key={kw}
@@ -210,19 +210,19 @@ export function Proof() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 lg:order-1 bg-zinc-950/90 border border-white/10 rounded-3xl p-6 shadow-2xl">
-            <div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-white/10">
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-full bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center">
+          <div className="lg:col-span-7 lg:order-1 bg-zinc-950/90 border border-white/10 rounded-3xl p-5 sm:p-6 shadow-2xl">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-white/10">
+              <div className="flex items-center gap-3 min-w-0 flex-1">
+                <div className="w-11 h-11 rounded-full bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center shrink-0">
                   <UserCheck className="w-5 h-5 text-indigo-300" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="text-sm font-bold text-white flex items-center gap-2">
                     Jordan Patel
-                    <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                    <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                   </div>
-                  <div className="text-xs text-indigo-300">
-                    Business & Data Analyst | SQL, Tableau, Power BI, Financial Modeling
+                  <div className="text-xs text-indigo-300 break-words">
+                    Business &amp; Data Analyst | SQL, Tableau, Power BI, Financial Modeling
                   </div>
                 </div>
               </div>

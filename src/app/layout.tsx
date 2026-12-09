@@ -41,7 +41,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} antialiased dark scroll-smooth`}>
-      <body className="min-h-screen bg-background text-foreground font-sans relative">
+      <body className="min-h-screen bg-background text-foreground font-sans relative overflow-x-hidden">
         <Navbar />
         {children}
         <FloatingChat />

@@ -22,11 +22,11 @@ const highlights = [
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-background relative z-10 overflow-x-hidden pt-24 md:pt-32">
+    <main className="min-h-screen bg-background relative z-10 overflow-x-hidden pt-28 md:pt-32">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1200px] h-[600px] bg-primary-900/10 blur-[150px] rounded-full pointer-events-none z-0" />
       <div className="absolute top-40 right-[-10%] w-[500px] h-[500px] bg-accent-900/10 blur-[120px] rounded-full pointer-events-none z-0" />
 
-      <section className="py-16 md:py-24 relative z-10 max-w-6xl mx-auto px-6 md:px-12">
+      <section className="py-12 md:py-24 relative z-10 max-w-6xl mx-auto px-4 sm:px-6 md:px-12">
         {/* Header */}
         <div className="text-center max-w-4xl mx-auto mb-20 flex flex-col items-center">
           <motion.div
@@ -71,7 +71,7 @@ export default function AboutPage() {
             viewport={{ once: true }}
             className="relative"
           >
-            <div className="relative bg-black/60 border border-white/10 p-8 md:p-10 rounded-[2rem] backdrop-blur-xl">
+            <div className="relative bg-black/60 border border-white/10 p-6 sm:p-8 md:p-10 rounded-3xl md:rounded-[2rem] backdrop-blur-xl">
               <div className="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 mb-6">
                 <FileSpreadsheet className="w-6 h-6 text-primary-400" />
               </div>
@@ -126,7 +126,7 @@ export default function AboutPage() {
         </div>
 
         {/* Grounded Highlights Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-24">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-20 md:mb-24">
           {highlights.map((item, i) => {
             const Icon = item.icon;
             return (
@@ -136,10 +136,10 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="bg-white/5 border border-white/10 rounded-3xl p-7 flex flex-col items-center text-center"
+                className="bg-white/5 border border-white/10 rounded-3xl p-5 sm:p-7 flex flex-col items-center text-center"
               >
-                <Icon className="w-7 h-7 text-primary-400 mb-5" />
-                <div className="text-3xl md:text-4xl font-bold text-white tracking-tight mb-2">
+                <Icon className="w-7 h-7 text-primary-400 mb-4 sm:mb-5" />
+                <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight mb-2">
                   {item.value}
                 </div>
                 <div className="text-xs font-mono text-zinc-400 uppercase tracking-wider">
@@ -151,7 +151,7 @@ export default function AboutPage() {
         </div>
 
         {/* CTA */}
-        <div className="relative bg-gradient-to-br from-zinc-900 to-black border border-white/10 rounded-[2.5rem] p-10 md:p-16 text-center overflow-hidden shadow-2xl">
+        <div className="relative bg-gradient-to-br from-zinc-900 to-black border border-white/10 rounded-3xl md:rounded-[2.5rem] p-6 sm:p-10 md:p-16 text-center overflow-hidden shadow-2xl">
           <h2 className="text-3xl md:text-5xl font-bold text-white mb-5 tracking-tight">
             Let&apos;s audit your current setup.
           </h2>

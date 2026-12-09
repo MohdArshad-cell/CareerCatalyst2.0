@@ -79,7 +79,7 @@ export function Services({ hideHeading = false }: { hideHeading?: boolean }) {
         </div>
       )}
 
-      <div className="max-w-7xl w-full mx-auto px-6 md:px-12 relative z-10">
+      <div className="max-w-7xl w-full mx-auto px-4 sm:px-6 md:px-12 relative z-10">
         {!hideHeading && (
           <div className="text-center max-w-3xl mx-auto mb-16">
             <motion.div
@@ -124,7 +124,7 @@ export function Services({ hideHeading = false }: { hideHeading?: boolean }) {
           viewport={{ once: true }}
           className="mb-8"
         >
-          <div className="relative rounded-[2rem] bg-gradient-to-br from-primary-950/50 via-zinc-950 to-zinc-950 border border-primary-500/40 p-8 md:p-12 shadow-[0_0_60px_rgba(99,102,241,0.18)] overflow-hidden">
+          <div className="relative rounded-3xl md:rounded-[2rem] bg-gradient-to-br from-primary-950/50 via-zinc-950 to-zinc-950 border border-primary-500/40 p-5 sm:p-8 md:p-12 shadow-[0_0_60px_rgba(99,102,241,0.18)] overflow-hidden">
             <div className="absolute top-0 right-0 w-72 h-72 bg-emerald-500/10 blur-[100px] rounded-full pointer-events-none" />
 
             <div className="relative z-10 grid lg:grid-cols-12 gap-8 items-start">
@@ -147,17 +147,17 @@ export function Services({ hideHeading = false }: { hideHeading?: boolean }) {
                   Stop burning 15–20 hours a week copying and pasting your work history into Workday, Greenhouse, Lever, and iCIMS. Our team reviews every job description, tailors your resume keywords, and submits manually on your behalf.
                 </p>
 
-                <div className="flex flex-wrap gap-4">
+                <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
                   <Link
                     href="/services/job-applying"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-primary-600 hover:bg-primary-500 text-white font-semibold text-sm transition-all shadow-[0_0_25px_rgba(99,102,241,0.35)]"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-primary-600 hover:bg-primary-500 text-white font-semibold text-sm transition-all shadow-[0_0_25px_rgba(99,102,241,0.35)] w-full sm:w-auto"
                   >
                     See Full Applying Workflow
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
                     href="/pricing"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 font-semibold text-sm transition-all"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-200 font-semibold text-sm transition-all w-full sm:w-auto"
                   >
                     Sprint Plans from $149
                   </Link>
@@ -219,7 +219,7 @@ export function Services({ hideHeading = false }: { hideHeading?: boolean }) {
               >
                 <Link
                   href={service.href}
-                  className="group relative rounded-[2rem] bg-zinc-950 p-8 md:p-10 flex flex-col h-full border border-white/10 hover:border-white/25 transition-all duration-300 shadow-xl"
+                  className="group relative rounded-3xl md:rounded-[2rem] bg-zinc-950 p-6 sm:p-8 md:p-10 flex flex-col h-full border border-white/10 hover:border-white/25 transition-all duration-300 shadow-xl"
                 >
                   <div className="flex items-center justify-between mb-6">
                     <div className="flex items-center gap-3">
@@ -276,7 +276,7 @@ export function Services({ hideHeading = false }: { hideHeading?: boolean }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <div className="rounded-2xl bg-zinc-950/90 border border-white/10 hover:border-emerald-500/35 p-6 md:p-8 transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="rounded-2xl bg-zinc-950/90 border border-white/10 hover:border-emerald-500/35 p-5 sm:p-6 md:p-8 transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center shrink-0">
                 <Layers className="w-6 h-6 text-emerald-400" />
@@ -297,10 +297,10 @@ export function Services({ hideHeading = false }: { hideHeading?: boolean }) {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 shrink-0 w-full lg:w-auto">
               <Link
                 href="/services/portfolio"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-semibold text-white transition-all"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-semibold text-white transition-all w-full sm:w-auto"
               >
                 View Add-On Details
                 <ArrowUpRight className="w-4 h-4" />
@@ -311,7 +311,7 @@ export function Services({ hideHeading = false }: { hideHeading?: boolean }) {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 border border-emerald-500/40 text-sm font-semibold text-emerald-300 hover:text-white transition-all"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 border border-emerald-500/40 text-sm font-semibold text-emerald-300 hover:text-white transition-all w-full sm:w-auto"
               >
                 Book 15-Min Call
               </a>

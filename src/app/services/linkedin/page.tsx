@@ -42,10 +42,10 @@ export default function LinkedinServicePage() {
   const [isOptimized, setIsOptimized] = useState(true);
 
   return (
-    <main className="min-h-screen bg-background relative z-10 overflow-x-hidden pt-24 md:pt-32">
+    <main className="min-h-screen bg-background relative z-10 overflow-x-hidden pt-28 md:pt-32">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1200px] h-[600px] bg-indigo-900/10 blur-[150px] rounded-full pointer-events-none z-0" />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-6 md:px-12 mb-24">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 md:px-12 mb-20">
         <Link
           href="/services"
           className="inline-flex items-center gap-2 text-zinc-400 hover:text-white transition-colors mb-12 mt-4 font-medium group"
@@ -89,10 +89,10 @@ export default function LinkedinServicePage() {
           </div>
 
           <div className="flex justify-center mb-8">
-            <div className="bg-zinc-900/50 p-1.5 rounded-full border border-white/10 inline-flex">
+            <div className="bg-zinc-900/50 p-1.5 rounded-full border border-white/10 grid grid-cols-2 w-full max-w-md">
               <button
                 onClick={() => setIsOptimized(false)}
-                className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all ${
+                className={`px-3 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all text-center ${
                   !isOptimized
                     ? "bg-zinc-800 text-white shadow-lg"
                     : "text-zinc-500 hover:text-zinc-300"
@@ -102,7 +102,7 @@ export default function LinkedinServicePage() {
               </button>
               <button
                 onClick={() => setIsOptimized(true)}
-                className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all ${
+                className={`px-3 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all text-center ${
                   isOptimized
                     ? "bg-indigo-600 text-white shadow-[0_0_15px_rgba(99,102,241,0.4)]"
                     : "text-zinc-500 hover:text-zinc-300"
@@ -119,7 +119,7 @@ export default function LinkedinServicePage() {
               isOptimized
                 ? "border-indigo-500/50 shadow-[0_0_40px_rgba(99,102,241,0.15)]"
                 : "border-white/10 shadow-xl"
-            } rounded-3xl p-8 overflow-hidden transition-colors duration-500 max-w-3xl mx-auto`}
+            } rounded-3xl p-5 sm:p-8 overflow-hidden transition-colors duration-500 max-w-3xl mx-auto`}
           >
             {isOptimized && (
               <div className="absolute inset-0 bg-indigo-600/5 pointer-events-none" />
@@ -227,13 +227,13 @@ export default function LinkedinServicePage() {
               Recruiters run Boolean searches in LinkedIn Recruiter by exact job title, tools, and location. If your headline only says &quot;MS Grad Seeking Opportunities,&quot; you don&apos;t appear in search results—and if your dates differ from your resume, background verification stalls.
             </p>
             <div className="bg-[#1D2226] border border-white/10 rounded-xl shadow-2xl overflow-hidden font-sans">
-              <div className="bg-black px-4 py-3 flex items-center gap-3 border-b border-white/10">
-                <div className="w-7 h-7 bg-blue-600 rounded flex items-center justify-center font-bold text-white text-xs">
+              <div className="bg-black px-3 sm:px-4 py-3 flex items-center gap-3 border-b border-white/10">
+                <div className="w-7 h-7 bg-blue-600 rounded flex items-center justify-center font-bold text-white text-xs shrink-0">
                   in
                 </div>
-                <div className="flex-1 bg-white/10 rounded px-3 py-1.5 flex items-center">
-                  <Search className="w-4 h-4 text-white/50 mr-2" />
-                  <span className="text-white/80 text-xs font-mono">
+                <div className="flex-1 min-w-0 bg-white/10 rounded px-3 py-1.5 flex items-center">
+                  <Search className="w-4 h-4 text-white/50 mr-2 shrink-0" />
+                  <span className="text-white/80 text-[11px] sm:text-xs font-mono break-words min-w-0">
                     &quot;Business Analyst&quot; AND (&quot;SQL&quot; OR &quot;Tableau&quot;)
                   </span>
                 </div>
@@ -273,7 +273,7 @@ export default function LinkedinServicePage() {
         </div>
 
         {/* CTA */}
-        <div className="text-center bg-zinc-900/50 border border-white/10 rounded-3xl p-10 md:p-12">
+        <div className="text-center bg-zinc-900/50 border border-white/10 rounded-3xl p-6 sm:p-10 md:p-12">
           <h2 className="text-3xl font-bold text-white mb-4">
             Ready to Align Your LinkedIn With Your Resume?
           </h2>

@@ -44,7 +44,7 @@ export function ResumeSlider() {
   return (
     <section className="py-24 relative overflow-hidden bg-zinc-950 border-t border-white/5">
       <div className="absolute inset-0 bg-gradient-to-b from-indigo-900/10 to-transparent pointer-events-none" />
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight">
             The Difference is <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">Night and Day</span>
@@ -68,11 +68,11 @@ export function ResumeSlider() {
                 className="object-cover object-top opacity-50 grayscale"
                 draggable={false}
               />
-              <div className="absolute top-6 right-6 flex flex-col items-end gap-1">
-                <div className="bg-red-500/80 text-white text-xs font-bold px-4 py-2 rounded-full backdrop-blur-md shadow-lg border border-white/10">
+              <div className="absolute top-3 right-3 sm:top-6 sm:right-6 flex flex-col items-end gap-1">
+                <div className="bg-red-500/80 text-white text-[10px] sm:text-xs font-bold px-2.5 sm:px-4 py-1 sm:py-2 rounded-full backdrop-blur-md shadow-lg border border-white/10">
                   Auto-Filtered
                 </div>
-                <div className="bg-black/60 backdrop-blur-md text-zinc-300 text-xs px-3 py-1 rounded-full border border-white/5">
+                <div className="bg-black/60 backdrop-blur-md text-zinc-300 text-[10px] sm:text-xs px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border border-white/5">
                   Your Current Resume
                 </div>
               </div>
@@ -90,11 +90,11 @@ export function ResumeSlider() {
                 className="object-cover object-top"
                 draggable={false}
               />
-              <div className="absolute top-6 left-6 flex flex-col items-start gap-1">
-                <div className="bg-emerald-500/90 text-white text-xs font-bold px-4 py-2 rounded-full backdrop-blur-md shadow-[0_0_20px_rgba(16,185,129,0.5)] border border-white/20">
+              <div className="absolute top-3 left-3 sm:top-6 sm:left-6 flex flex-col items-start gap-1">
+                <div className="bg-emerald-500/90 text-white text-[10px] sm:text-xs font-bold px-2.5 sm:px-4 py-1 sm:py-2 rounded-full backdrop-blur-md shadow-[0_0_20px_rgba(16,185,129,0.5)] border border-white/20">
                   ATS-Ready (PDF + .docx)
                 </div>
-                <div className="bg-black/60 backdrop-blur-md text-zinc-300 text-xs px-3 py-1 rounded-full border border-white/5">
+                <div className="bg-black/60 backdrop-blur-md text-zinc-300 text-[10px] sm:text-xs px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border border-white/5">
                   After Career Catalyst
                 </div>
               </div>
@@ -110,8 +110,8 @@ export function ResumeSlider() {
               dragMomentum={false}
               onDrag={handleDrag}
             >
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-white rounded-full shadow-2xl flex items-center justify-center border-4 border-zinc-900 pointer-events-none">
-                <MoveHorizontal className="w-6 h-6 text-zinc-900" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 bg-white rounded-full shadow-2xl flex items-center justify-center border-4 border-zinc-900 pointer-events-none">
+                <MoveHorizontal className="w-5 h-5 sm:w-6 sm:h-6 text-zinc-900" />
               </div>
             </motion.div>
           </div>
