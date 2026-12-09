@@ -1,87 +1,104 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/MohdArshad-cell/CareerCatalyst2.0/master/public/hero-mockup.jpg" alt="Career Catalyst 2.0" width="800" />
+  <img src="https://raw.githubusercontent.com/MohdArshad-cell/CareerCatalyst2.0/master/public/hero-mockup.webp" alt="Career Catalyst" width="800" />
 
   <br />
   <br />
 
-  <h1>🚀 Career Catalyst 2.0</h1>
-  
+  <h1>Career Catalyst</h1>
+
   <p>
-    <strong>Precision-Engineered Deliverables for the US Tech Market.</strong> <br/>
-    Turn ghosted applications into top-tier tech interviews.
+    <strong>Done-For-You US Job Applications, Role-Specific ATS Resumes &amp; LinkedIn SEO.</strong><br />
+    Built for US university grads, OPT/STEM-OPT candidates, and early-career professionals across Electrical, Construction, Mechanical, CS/IT, and Business &amp; Data tracks.
   </p>
 
   <p>
-    <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js" alt="Next.js" /></a>
-    <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" /></a>
-    <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" /></a>
-    <a href="https://www.framer.com/motion/"><img src="https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion" /></a>
+    <a href="https://nextjs.org/"><img src="https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js" alt="Next.js" /></a>
+    <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" /></a>
+    <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" /></a>
+    <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-5-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" /></a>
   </p>
 </div>
 
 <hr />
 
-## 📖 Table of Contents
-- [About the Project](#-about-the-project)
-- [Key Features](#-key-features)
-- [Tech Stack](#-tech-stack)
-- [Installation & Setup](#-installation--setup)
-- [Project Structure](#-project-structure)
-- [Performance & Accessibility](#-performance--accessibility)
-- [License](#-license)
+## Table of Contents
+- [About the Project](#about-the-project)
+- [Core Services & Sprint Packages](#core-services--sprint-packages)
+- [Key Features](#key-features)
+- [Tech Stack](#tech-stack)
+- [Environment Variables](#environment-variables)
+- [Installation & Setup](#installation--setup)
+- [Project Structure](#project-structure)
+- [Performance & Accessibility](#performance--accessibility)
 
 ---
 
-## 🎯 About the Project
+## About the Project
 
-**Career Catalyst 2.0** is a high-conversion, cinematic web application built specifically for software engineers. We help developers optimize their resumes, LinkedIn profiles, and digital footprints to bypass Applicant Tracking Systems (ATS) and land roles in the highly competitive US Tech Market.
+**Career Catalyst** helps US job seekers reclaim 15–20 hours every week by taking over the repetitive job-application grind across Workday, Greenhouse, Lever, iCIMS, and LinkedIn—paired with role-specific ATS resumes (`PDF + editable .docx`) and LinkedIn Recruiter SEO.
 
-The platform is designed to instantly communicate technical authority through a beautiful, dark-mode, animated interface that resembles the dashboards used at top FAANG companies.
-
----
-
-## ✨ Key Features
-
-- **🎬 Cinematic 3D UI:** Highly interactive floating mockups, magnetic buttons, parallax scrolling backgrounds, and orbital tech logos.
-- **🤖 AI Career Assistant:** Integrated real-time floating chat assistant powered by Gemini 1.5 Flash (`@ai-sdk/google`) to answer candidate questions instantly with streaming responses and `localStorage` persistence.
-- **📝 MDX Blog Engine:** Built-in high-performance blog using `next-mdx-remote` and `gray-matter` to serve technical career guides and case studies.
-- **🛡️ ATS Scanner Simulation:** A live-typing terminal simulation that visualizes the difference between a standard rejected resume and an optimized 99% match resume.
-- **💬 Direct WhatsApp Routing:** Dynamic CTA buttons that securely route leads directly to the founders' WhatsApp via environment variables.
-- **📱 100% Mobile Responsive:** Built with a "Mobile-First" Tailwind architecture that progressively enhances into a massive desktop experience, complete with `overflow-x-hidden` fluid layouts.
-- **🎛️ 3D Portfolio Cards:** Interactive, tilt-tracking cards that respond to mouse coordinates to create a depth-of-field 3D effect.
-- **⚡ Dynamic Rendering:** Next.js Server Components and `next/dynamic` lazy loading used to guarantee instant First Contentful Paint (FCP).
-- **♿ Accessibility Native:** Deep integration with `useReducedMotion` to automatically disable dizzying 3D tilts and infinite loops for users with OS-level motion sickness preferences.
+Instead of spam bots or generic one-size-fits-all templates, every application is human-reviewed, tailored to the job description, and logged daily in a shared Google Sheet tracker.
 
 ---
 
-## 🛠 Tech Stack
+## Core Services & Sprint Packages
 
-### Core
-- **[Next.js 14](https://nextjs.org/)** - React framework (App Router)
-- **[TypeScript](https://www.typescriptlang.org/)** - Static type checking
-- **[React 18](https://react.dev/)** - UI Library
+### 3-Step System + Optional Add-On
+1. **Done-For-You Tailored Job Applying (`/services/job-applying`):** Human-submitted applications across Workday, Greenhouse, Lever, iCIMS, and LinkedIn with JD-aligned resume keywords and 24/7 Google Sheet tracking.
+2. **Role-Specific ATS Resumes (`/services/resume`):** 1–3 distinct Master Resumes (e.g., Electrical, Construction, Mechanical, CS/IT, Business/Data) delivered in **ATS-tested Single-Column PDF + Editable Word (`.docx`)**.
+3. **LinkedIn Recruiter SEO (`/services/linkedin`):** Keyword-indexed headlines, About & Skills optimization, `Open-to-Work (Recruiters only)`, and 100% date/title parity with your resume.
+4. **Optional Add-On (`+$99`) (`/services/portfolio`):** Deployed Next.js developer portfolio (Tech) or Business & Analytics Case-Study showcase (Non-Tech).
 
-### Styling & Animation
-- **[Tailwind CSS v4](https://tailwindcss.com/)** - Utility-first CSS framework
-- **[Framer Motion](https://www.framer.com/motion/)** - Production-ready animation library
-- **[Lucide React](https://lucide.dev/)** - Beautiful, consistent icon set
+### Transparent US Sprint Tiers (`/pricing`)
+| Package | Price | Resumes (`PDF + .docx`) | Tailored Apps | Tracking & Support |
+| :--- | :--- | :--- | :--- | :--- |
+| **Starter Sprint** | **$149** (one-time) | 1 Master Resume | 50 Apps | Live Google Sheet Tracker (~1 week) |
+| **Job-Search Accelerator** *(Most Popular)* | **$349** (50/50 split) | 2 Role-Specific Resumes | 200 Apps | Live Tracker + Weekly Email Summary (~3–4 weeks) |
+| **Intensive Full-Sprint** | **$549** (50/50 split) | 3 Role-Specific Resumes | 400 Apps | Priority Daily Tracker + Bi-weekly 15-min Call (~5–6 weeks) |
 
-### Backend, AI & Content
-- **[Vercel AI SDK](https://sdk.vercel.ai/)** - Streaming UI and chat state management (`ai` v3.1)
-- **[Google Gemini](https://ai.google.dev/)** - Gemini 1.5 Flash via `@ai-sdk/google`
-- **[Zod](https://zod.dev/)** - Strict API payload validation
-- **[MDX](https://mdxjs.com/) & [Gray-Matter](https://github.com/jonschlinkert/gray-matter)** - Markdown blog engine
+- **À La Carte Add-Ons:** Custom Web / Case-Study Portfolio (`+$99`), Extra 100 Tailored Applications (`+$129`), Additional Role-Specific Resume (`+$39`).
+- **Accepted Payment Methods:** PayPal & Wise (with 50% upfront / 50% mid-way split on `$349` and `$549` sprints).
 
 ---
 
-## 💻 Installation & Setup
+## Key Features
 
-To get a local copy up and running, follow these simple steps:
+- **Unified Hero Sprint Card & Live Tracker Preview:** Clean sprint dashboard showing ATS score alignment and real-time tracker rows across Electrical, Construction, Mechanical, CS/IT, and Business roles.
+- **Interactive Before/After Tools:** Role-based bullet switcher (`Proof`), drag-to-compare resume slider (`ResumeSlider`), ATS parse simulation (`ATSScanner`), and bullet rewrite preview (`MiniATSLeadMagnet`).
+- **AI Q&A Assistant (`FloatingChat`):** Lazy-loaded Gemini 1.5 Flash streaming chat widget (`/api/chat`) with Zod payload validation, IP rate limiting, and `localStorage` persistence.
+- **Contextual WhatsApp Routing:** Centralized CTA helpers in `src/config/site.ts` opening WhatsApp with package- and service-specific pre-filled prompts.
+- **MDX Blog Engine:** Practical guides on Workday/Greenhouse ATS and LinkedIn Recruiter SEO rendered with `next-mdx-remote` and `gray-matter`.
+- **Fully Responsive Across All Devices:** Adaptive mobile-first layouts (`320px+`), card-based mobile tracker views (zero horizontal table overflow), and touch-safe interactions.
+
+---
+
+## Tech Stack
+
+- **Framework:** [Next.js 16.3.3](https://nextjs.org/) (App Router & Turbopack)
+- **UI Library:** [React 19.2.8](https://react.dev/) & [TypeScript 5](https://www.typescriptlang.org/)
+- **Styling & Animation:** [Tailwind CSS v4](https://tailwindcss.com/), `@tailwindcss/typography`, [Framer Motion 13](https://www.framer.com/motion/), [Lucide React](https://lucide.dev/)
+- **AI & Content:** [Vercel AI SDK](https://sdk.vercel.ai/) (`ai` + `@ai-sdk/google`), [Zod](https://zod.dev/), `next-mdx-remote`, `gray-matter`, `react-markdown`
+
+---
+
+## Environment Variables
+
+Create a `.env.local` file in `us-tech-interviews/`:
+
+```env
+GEMINI_API_KEY=your_google_gemini_api_key
+NEXT_PUBLIC_WHATSAPP_NUMBER=917887096421
+NEXT_PUBLIC_CONTACT_EMAIL=hello@careercatalyst.com
+```
+
+---
+
+## Installation & Setup
 
 ### Prerequisites
-Make sure you have Node.js (v18+) installed.
+- Node.js `v18+`
 
-### 1. Clone the repo
+### 1. Clone the repository
 ```sh
 git clone https://github.com/MohdArshad-cell/CareerCatalyst2.0.git
 cd CareerCatalyst2.0
@@ -90,65 +107,79 @@ cd CareerCatalyst2.0
 ### 2. Install dependencies
 ```sh
 npm install
-# or
-yarn install
 ```
 
 ### 3. Run the development server
 ```sh
 npm run dev
-# or
-yarn dev
 ```
 
-### 4. View the App
 Open `http://localhost:3000` in your browser.
 
----
-
-## 📂 Project Structure
-
-```text
-├── public/                 # Static assets (images, icons)
-├── src/
-│   ├── app/                
-│   │   ├── api/chat/       # Gemini AI streaming route with Zod validation
-│   │   ├── blog/           # MDX Blog routes and single post layouts
-│   │   ├── pricing/        # Standalone pricing page
-│   │   ├── services/       # Deep-dive service pages (resume, linkedin, portfolio)
-│   │   ├── about/          # About the founders and company story
-│   │   ├── globals.css     # Global Tailwind styles & CSS variables
-│   │   ├── layout.tsx      # Root layout, Next/Font config, Global UI (Nav/Footer)
-│   │   └── page.tsx        # Homepage (Lazy loaded components)
-│   │
-│   ├── components/         # Reusable UI components
-│   │   ├── FloatingChat.tsx# AI Assistant floating UI bubble
-│   │   ├── ATSScanner.tsx  # Live terminal scanner simulation
-│   │   ├── Hero.tsx        # Cinematic Hero section with 3D Orbit
-│   │   ├── EasterEgg.tsx   # Matrix-style hidden easter egg
-│   │   ├── TiltCard.tsx    # Reusable Framer Motion 3D tilt component
-│   │   ├── Navbar.tsx      # Responsive header
-│   │   └── ...
-│   └── lib/                # Utility functions, MDX parsers, and constants
-└── package.json            # Dependencies & scripts
+### 4. Lint & Type-Check
+```sh
+npm run lint
+npx tsc --noEmit
+npm run build
 ```
 
 ---
 
-## 🚀 Performance & Accessibility
+## Project Structure
 
-We take performance seriously. This platform is optimized for **100/100 Lighthouse Scores**:
-* **Bundle Splitting:** Heavy below-the-fold components (Pricing, Testimonials, FAQ) are dynamically imported.
-* **Font Optimization:** `next/font` is used to preload Inter and JetBrains Mono at build time to prevent Cumulative Layout Shift (CLS).
-* **Smooth Scrolling:** Native CSS `scroll-behavior: smooth` is implemented for all internal anchor links.
-* **A11y:** Fully respects OS-level `prefers-reduced-motion` settings.
+```text
+├── public/
+│   ├── bad_resume.webp
+│   ├── good_resume.webp
+│   ├── hero-mockup.webp
+│   └── resumes/                  # Single-column resume template previews
+├── src/
+│   ├── app/
+│   │   ├── about/                # About page & sprint highlights
+│   │   ├── api/chat/             # Streaming Gemini chat route with Zod + rate limit
+│   │   ├── blog/                 # MDX blog index & [slug] dynamic routes
+│   │   ├── faq/                  # Searchable & filterable US-student FAQ
+│   │   ├── pricing/              # Sprint tiers, add-ons, split payment & scope clarity
+│   │   ├── services/
+│   │   │   ├── job-applying/     # Done-For-You Job Applying workflow & tracker
+│   │   │   ├── linkedin/         # LinkedIn Recruiter SEO & resume parity
+│   │   │   ├── portfolio/        # Optional Tech & Non-Tech Case-Study showcase
+│   │   │   ├── resume/           # Multi-role ATS Resumes (PDF + .docx)
+│   │   │   └── page.tsx          # 3-Step System + Optional Add-On overview
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   └── page.tsx              # Homepage
+│   ├── components/
+│   │   ├── ATSScanner.tsx
+│   │   ├── FAQ.tsx
+│   │   ├── FloatingChat.tsx
+│   │   ├── FloatingChatPanel.tsx # Lazy-loaded chat panel
+│   │   ├── Footer.tsx
+│   │   ├── Hero.tsx
+│   │   ├── MagneticButton.tsx
+│   │   ├── MiniATSLeadMagnet.tsx
+│   │   ├── Navbar.tsx
+│   │   ├── Pricing.tsx
+│   │   ├── Process.tsx
+│   │   ├── Proof.tsx
+│   │   ├── ResumeSlider.tsx
+│   │   ├── Services.tsx
+│   │   ├── TiltCard.tsx
+│   │   └── TrackerPreview.tsx    # Responsive desktop table + mobile card tracker
+│   ├── config/
+│   │   └── site.ts               # Centralized WhatsApp, email & payment config
+│   ├── content/blog/             # MDX articles
+│   ├── data/constants.ts
+│   └── lib/blog.ts
+├── next.config.ts                # optimizePackageImports for framer-motion & lucide-react
+└── package.json
+```
 
 ---
 
-## 📄 License
+## Performance & Accessibility
 
-Distributed under the MIT License. See `LICENSE` for more information.
-
-<p align="center">
-  <i>Built with ❤️ for Software Engineers</i>
-</p>
+- **Optimized First-Load Bundles:** `optimizePackageImports` enabled for `framer-motion` and `lucide-react`, with `FloatingChatPanel` lazy-loaded only when opened.
+- **Compressed WebP Assets:** Hero and before/after resume images compressed to `< 150 KB` `.webp`.
+- **Font Optimization:** `next/font/google` preloads `Inter` and `JetBrains Mono` cleanly.
+- **Reduced Motion & Touch Safety:** `useReducedMotion` respected across animations, and 3D card tilt disabled on touch/coarse-pointer devices.
